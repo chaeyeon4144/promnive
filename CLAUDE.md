@@ -25,6 +25,8 @@ npm run lint     # ESLint 검사
 src/
   main.jsx   # 시작점: index.html의 #root에 <App />을 렌더
   App.jsx    # 최상위 컴포넌트
+  data/
+    prompts.js  # mock 프롬프트 데이터 (04-flow-data의 객체 모양, 백엔드 전까지)
 docs/
   decisions/ # 기술 결정 기록 (ADR)
 .github/     # 이슈·PR 템플릿
