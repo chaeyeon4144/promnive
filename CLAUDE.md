@@ -25,8 +25,11 @@ npm run lint     # ESLint 검사
 src/
   main.jsx   # 시작점: index.html의 #root에 <App />을 렌더
   App.jsx    # 최상위 컴포넌트
+  index.css  # 바탕 스타일(배경 · 글자색 · 글꼴) + tokens.css 불러오기
   data/
     prompts.js  # mock 프롬프트 데이터 (04-flow-data의 객체 모양, 백엔드 전까지)
+  styles/
+    tokens.css  # 디자인 토큰 CSS 변수 (06-design-tokens.md· Figma Variables와 같은 이름)
 docs/
   decisions/ # 기술 결정 기록 (ADR)
 .github/     # 이슈·PR 템플릿

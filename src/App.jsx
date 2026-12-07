@@ -1,5 +1,4 @@
 import { PROMPTS } from "./data/prompts";
-import "./App.css";
 
 function App() {
   return (
