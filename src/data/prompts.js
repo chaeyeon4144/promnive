@@ -27,8 +27,8 @@ export const PROMPTS = [
 부드러운 스튜디오 조명과 자연스러운 그림자를 사용하고,
 정면에서 패키지 전체가 보이도록 세로형 4:5 비율로 제작해 줘.
 유치한 장난감보다는 감각적인 라이프스타일 오브제처럼 표현해 줘.`,
-    images: [],
-    beforeImage: null,
+    images: ["/images/1-1.jpg", "/images/1-2.jpg"],
+    beforeImage: "/images/1-before.jpg",
     topic: "셀피",
     ai: "ChatGPT",
     needsPhoto: true,
@@ -103,7 +103,7 @@ export const PROMPTS = [
 - 무조건 긍정적인 해석보다는 장점과 주의점을 균형 있게 다뤄 주세요.
 - 사주는 과학적으로 검증된 미래 예측이 아닌 전통적 해석 체계라는 점을 명시해 주세요.
 - 질병, 사망, 결혼, 재산상의 성공 등을 확정적으로 예언하지 마세요.`,
-    images: [],
+    images: ["/images/2-1.jpg"],
     beforeImage: null,
     topic: "사주",
     ai: "ChatGPT",
