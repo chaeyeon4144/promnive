@@ -1,0 +1,34 @@
+:root {
+  /* 색 */
+  --color-paper: #f9f8f6;
+  --color-ink: #34323a;
+  --color-ink-soft: #6f6d72;
+  --color-line: #ece6df;
+  --color-deco: #b39f87;
+  --color-accent: #e098ac;
+
+  /* 글자 크기 */
+  --font-size-display: 28px;
+  --font-size-title: 20px;
+  --font-size-body: 16px;
+  --font-size-small: 14px;
+  --font-size-caption: 12px;
+
+  /* 줄 간격 */
+  --line-height-display: 36px;
+  --line-height-title: 28px;
+  --line-height-body: 24px;
+  --line-height-small: 20px;
+  --line-height-caption: 16px;
+
+  /* 간격 */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* 둥글기 */
+  --radius-8: 8px;
+}
