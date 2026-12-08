@@ -1,0 +1,44 @@
+.image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-8);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.title,
+.summary,
+.meta {
+  margin: 0;
+}
+.title {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  font-weight: bold;
+  color: var(--color-ink);
+  /* 1줄 넘치면 … (세 줄 세트) */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  word-break: keep-all;
+}
+.summary {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-ink-soft);
+  /* 줄 바꿈 금지 */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.meta {
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  color: var(--color-ink-soft);
+}
