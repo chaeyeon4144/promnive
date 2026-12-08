@@ -23,13 +23,19 @@ npm run lint     # ESLint 검사
 
 ```
 src/
-  main.jsx   # 시작점: index.html의 #root에 <App />을 렌더
-  App.jsx    # 최상위 컴포넌트
-  index.css  # 바탕 스타일(배경 · 글자색 · 글꼴) + tokens.css 불러오기
+  main.jsx          # 시작점: index.html의 #root에 <App />을 렌더
+  App.jsx           # 최상위 컴포넌트 (지금은 홈 카드 목록)
+  App.module.css    # 홈 카드 목록 2열 grid
+  index.css         # 바탕 스타일(배경 · 글자색 · 글꼴) + tokens.css 불러오기
+  components/
+    Card.jsx         # 홈에서 프롬프트 하나를 보여 주는 카드 (사진 · 제목 · 요약 · 주제와 만든 사람)
+    Card.module.css  # Card 전용 스타일 (사진 4:5, 말줄임)
   data/
     prompts.js  # mock 프롬프트 데이터 (04-flow-data의 객체 모양, 백엔드 전까지)
   styles/
     tokens.css  # 디자인 토큰 CSS 변수 (06-design-tokens.md· Figma Variables와 같은 이름)
+public/
+  images/  # mock 데이터의 사진 (백엔드 전까지). 이름: {id}-{번호}.jpg, {id}-before.jpg
 docs/
   decisions/ # 기술 결정 기록 (ADR)
 .github/     # 이슈·PR 템플릿
