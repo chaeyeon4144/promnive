@@ -12,3 +12,11 @@
   overflow-x: auto;
   padding-left: var(--space-16);
 }
+.empty {
+  text-align: center;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-ink-soft);
+  padding: var(--space-32) var(--space-16);
+  margin: 0;
+}
