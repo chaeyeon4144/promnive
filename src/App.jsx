@@ -32,7 +32,7 @@ function App() {
         ))}
       </div>
       {visiblePrompts.length === 0 ? (
-        <p>아직 이 주제의 프롬프트가 없어요</p>
+        <p className={styles.empty}>아직 이 주제의 프롬프트가 없어요</p>
       ) : (
         <ul className={styles.list}>
           {visiblePrompts.map((prompt) => (
