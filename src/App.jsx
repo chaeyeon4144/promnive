@@ -1,22 +1,52 @@
-import { PROMPTS } from "./data/prompts";
+import { useState } from "react";
+import Chip from "./components/Chip";
+import { TOPICS } from "./data/topics";
 import Card from "./components/Card";
+import { PROMPTS } from "./data/prompts";
 import styles from "./App.module.css";
 
 function App() {
+  // 지금 고른 주제 (처음은 "전체")
+  const [picked, setPicked] = useState("전체");
+
+  //  걸러진 카드
+  const visiblePrompts = PROMPTS.filter(
+    (prompt) => picked === prompt.topic || picked === "전체",
+  );
+
   return (
-    <ul className={styles.list}>
-      {PROMPTS.map((prompt) => (
-        <li key={prompt.id}>
-          <Card
-            image={prompt.images[0]}
-            title={prompt.title}
-            summary={prompt.summary}
-            topic={prompt.topic}
-            creatorName={prompt.creator.name}
-          />
-        </li>
+    <main>
+      <Chip
+        label="전체"
+        selected={picked === "전체"}
+        onClick={() => setPicked("전체")}
+      />
+      {TOPICS.map((topic) => (
+        <Chip
+          key={topic}
+          label={topic}
+          selected={picked === topic}
+          onClick={() => setPicked(topic)}
+        />
       ))}
-    </ul>
+      {visiblePrompts.length === 0 ? (
+        <p>아직 이 주제의 프롬프트가 없어요</p>
+      ) : (
+        <ul className={styles.list}>
+          {visiblePrompts.map((prompt) => (
+            <li key={prompt.id}>
+              <Card
+                image={prompt.images[0]}
+                title={prompt.title}
+                summary={prompt.summary}
+                topic={prompt.topic}
+                creatorName={prompt.creator.name}
+              />
+            </li>
+          ))}
+        </ul>
+      )}
+    </main>
   );
 }
 
