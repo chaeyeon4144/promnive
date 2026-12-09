@@ -31,7 +31,7 @@ export const PROMPTS = [
     beforeImage: "/images/1-before.jpg",
     topic: "셀피",
     ai: "ChatGPT",
-    needsPhoto: true,
+    attachment: "photo",
     creator: {
       name: "프롬니브",
       instagram: "https://www.instagram.com/c_y_",
@@ -107,7 +107,7 @@ export const PROMPTS = [
     beforeImage: null,
     topic: "사주",
     ai: "ChatGPT",
-    needsPhoto: false,
+    attachment: null,
     creator: {
       name: "프롬니브",
       instagram: "https://www.instagram.com/c_y_",
@@ -176,7 +176,7 @@ export const PROMPTS = [
     beforeImage: "/images/3-before.jpg",
     topic: "셀피",
     ai: "ChatGPT",
-    needsPhoto: true,
+    attachment: "photo",
     creator: {
       name: "모아",
       instagram: null,
@@ -239,7 +239,7 @@ export const PROMPTS = [
     beforeImage: "/images/4-before.jpg",
     topic: "연애",
     ai: "ChatGPT",
-    needsPhoto: true,
+    attachment: "photo",
     creator: {
       name: "유하",
       instagram: null,
@@ -328,7 +328,7 @@ export const PROMPTS = [
     beforeImage: null,
     topic: "연애",
     ai: "ChatGPT",
-    needsPhoto: true,
+    attachment: "file",
     creator: {
       name: "소소",
       instagram: null,
@@ -376,7 +376,7 @@ export const PROMPTS = [
     beforeImage: "/images/6-before.jpg",
     topic: "반려동물",
     ai: "ChatGPT",
-    needsPhoto: true,
+    attachment: "photo",
     creator: {
       name: "몽글",
       instagram: null,
@@ -441,7 +441,7 @@ export const PROMPTS = [
     beforeImage: null,
     topic: "반려동물",
     ai: "ChatGPT",
-    needsPhoto: true,
+    attachment: "photo",
     creator: {
       name: "누누",
       instagram: null,
@@ -537,7 +537,7 @@ export const PROMPTS = [
     beforeImage: null,
     topic: "나 분석",
     ai: "ChatGPT",
-    needsPhoto: false,
+    attachment: null,
     creator: {
       name: "하루",
       instagram: null,
