@@ -16,19 +16,21 @@ function App() {
 
   return (
     <main>
-      <Chip
-        label="전체"
-        selected={picked === "전체"}
-        onClick={() => setPicked("전체")}
-      />
-      {TOPICS.map((topic) => (
+      <div className={styles.chipRow}>
         <Chip
-          key={topic}
-          label={topic}
-          selected={picked === topic}
-          onClick={() => setPicked(topic)}
+          label="전체"
+          selected={picked === "전체"}
+          onClick={() => setPicked("전체")}
         />
-      ))}
+        {TOPICS.map((topic) => (
+          <Chip
+            key={topic}
+            label={topic}
+            selected={picked === topic}
+            onClick={() => setPicked(topic)}
+          />
+        ))}
+      </div>
       {visiblePrompts.length === 0 ? (
         <p>아직 이 주제의 프롬프트가 없어요</p>
       ) : (

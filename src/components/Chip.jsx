@@ -1,6 +1,12 @@
+import styles from "./Chip.module.css";
+
 const Chip = ({ label, selected, onClick }) => {
   return (
-    <button aria-pressed={selected} onClick={onClick}>
+    <button
+      className={`${styles.chip} ${selected ? styles.selected : ""}`}
+      aria-pressed={selected}
+      onClick={onClick}
+    >
       {label}
     </button>
   );

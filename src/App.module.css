@@ -6,3 +6,9 @@
   list-style: none;
   margin: 0;
 }
+.chipRow {
+  display: flex;
+  gap: var(--space-8);
+  overflow-x: auto;
+  padding-left: var(--space-16);
+}
