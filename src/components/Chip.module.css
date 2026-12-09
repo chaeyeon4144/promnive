@@ -1,0 +1,15 @@
+.chip {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-8) var(--radius-8) 0 0;
+  background-color: var(--color-line);
+  color: var(--color-ink);
+  border: none;
+  font-family: inherit;
+  flex-shrink: 0;
+}
+.selected {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
