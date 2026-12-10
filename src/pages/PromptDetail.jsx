@@ -11,6 +11,12 @@ const PromptDetail = () => {
     return <NotFound />;
   }
 
-  return <main>상세: {prompt.title}</main>;
+  return (
+    <main>
+      <img alt={`${prompt.title} 결과 예시`} src={prompt.images[0]} />
+      <h1>{prompt.title}</h1>
+      <p>{prompt.summary}</p>
+    </main>
+  );
 };
 export default PromptDetail;
