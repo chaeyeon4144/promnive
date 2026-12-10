@@ -1,6 +1,7 @@
 import { useParams } from "react-router";
 import { PROMPTS } from "../data/prompts";
 import NotFound from "./NotFound";
+import styles from "./PromptDetail.module.css";
 
 const PromptDetail = () => {
   const params = useParams();
@@ -13,9 +14,17 @@ const PromptDetail = () => {
 
   return (
     <main>
-      <img alt={`${prompt.title} 결과 예시`} src={prompt.images[0]} />
-      <h1>{prompt.title}</h1>
-      <p>{prompt.summary}</p>
+      <div className={styles.intro}>
+        <img
+          alt={`${prompt.title} 결과 예시`}
+          src={prompt.images[0]}
+          className={styles.image}
+        />
+        <div className={styles.info}>
+          <h1 className={styles.title}>{prompt.title}</h1>
+          <p className={styles.summary}>{prompt.summary}</p>
+        </div>
+      </div>
     </main>
   );
 };

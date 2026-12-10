@@ -1,0 +1,33 @@
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: 0 var(--space-16);
+}
+.image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 /5;
+  object-fit: cover;
+  border-radius: var(--radius-8);
+}
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.title,
+.summary {
+  margin: 0;
+}
+.title {
+  font-size: var(--font-size-display);
+  font-weight: bold;
+  line-height: var(--line-height-display);
+  color: var(--color-ink);
+}
+.summary {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-ink-soft);
+}
