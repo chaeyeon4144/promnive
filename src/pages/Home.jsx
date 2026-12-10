@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import Chip from "../components/Chip";
 import { TOPICS } from "../data/topics";
 import Card from "../components/Card";
@@ -37,13 +38,15 @@ const Home = () => {
         <ul className={styles.list}>
           {visiblePrompts.map((prompt) => (
             <li key={prompt.id}>
-              <Card
-                image={prompt.images[0]}
-                title={prompt.title}
-                summary={prompt.summary}
-                topic={prompt.topic}
-                creatorName={prompt.creator.name}
-              />
+              <Link to={`/prompts/${prompt.id}`} className={styles.cardLink}>
+                <Card
+                  image={prompt.images[0]}
+                  title={prompt.title}
+                  summary={prompt.summary}
+                  topic={prompt.topic}
+                  creatorName={prompt.creator.name}
+                />
+              </Link>
             </li>
           ))}
         </ul>
