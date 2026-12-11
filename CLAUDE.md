@@ -7,7 +7,8 @@ AI 프롬프트를 공유하고 배우는 사이트.
 
 - **Vite + React 19**, **JavaScript**
   - TypeScript는 출시 후에 도입한다 → [ADR 001](docs/decisions/001-typescript-after-launch.md)
-- 배포: Vercel
+- 화면 이동: **React Router** (`react-router`, 라이브러리 모드) → [ADR 002](docs/decisions/002-react-router.md)
+- 배포: Vercel (`vercel.json`으로 모든 주소를 `index.html`로 보낸다. 없으면 주소를 직접 쳤을 때 404)
 - 새 라이브러리는 **필요해질 때**, 이유를 정리하고 합의한 뒤에 추가한다. "혹시 몰라서" 미리 깔지 않는다.
 
 ## 자주 쓰는 명령어
@@ -23,10 +24,15 @@ npm run lint     # ESLint 검사
 
 ```
 src/
-  main.jsx          # 시작점: index.html의 #root에 <App />을 렌더
-  App.jsx           # 최상위 컴포넌트 (지금은 홈: 주제 칩 줄 + 고른 주제로 거른 카드 목록)
-  App.module.css    # 홈 칩 줄(옆 스크롤) + 카드 목록 2열 grid
+  main.jsx          # 시작점: index.html의 #root에 <BrowserRouter>로 감싼 <App />을 렌더
+  App.jsx           # 주소별 화면 고르기 (<Routes>: / → Home, /prompts/:id → PromptDetail, * → NotFound)
   index.css         # 바탕 스타일(배경 · 글자색 · 글꼴) + tokens.css 불러오기
+  pages/            # 주소 하나 = 페이지 하나
+    Home.jsx                 # 홈: 주제 칩 줄 + 고른 주제로 거른 카드 목록 (카드는 Link로 상세 이동)
+    Home.module.css          # 홈 칩 줄(옆 스크롤) + 카드 목록 2열 grid + 카드 링크
+    PromptDetail.jsx         # 상세: 주소의 id로 프롬프트를 찾아 사진 · 제목 · 요약. 없으면 NotFound
+    PromptDetail.module.css  # 상세 intro (사진 ↔ 글 16, 제목 ↔ 요약 8)
+    NotFound.jsx             # 없는 주소 · 없는 id 안내
   components/
     Card.jsx         # 홈에서 프롬프트 하나를 보여 주는 카드 (사진 · 제목 · 요약 · 주제와 만든 사람)
     Card.module.css  # Card 전용 스타일 (사진 4:5, 말줄임)
@@ -42,6 +48,7 @@ public/
 docs/
   decisions/ # 기술 결정 기록 (ADR)
 .github/     # 이슈·PR 템플릿
+vercel.json  # 배포 설정: 모든 주소를 index.html로 (SPA)
 ```
 
 기능이 생기면 이 구조를 함께 갱신한다.
