@@ -1,3 +1,6 @@
+.detail {
+  padding-bottom: 96px;
+}
 .intro {
   display: flex;
   flex-direction: column;
@@ -30,4 +33,17 @@
   font-size: var(--font-size-body);
   line-height: var(--line-height-body);
   color: var(--color-ink-soft);
+}
+.bottomBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  background-color: var(--color-paper);
+  border-top: 1px solid var(--color-line);
+  padding: var(--space-16);
+}
+.button {
+  width: 100%;
 }

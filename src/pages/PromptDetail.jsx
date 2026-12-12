@@ -13,7 +13,7 @@ const PromptDetail = () => {
   }
 
   return (
-    <main>
+    <main className={styles.detail}>
       <div className={styles.intro}>
         <img
           alt={`${prompt.title} 결과 예시`}
@@ -24,6 +24,11 @@ const PromptDetail = () => {
           <h1 className={styles.title}>{prompt.title}</h1>
           <p className={styles.summary}>{prompt.summary}</p>
         </div>
+      </div>
+      <div className={styles.bottomBar}>
+        <button type="button" className={styles.button}>
+          프롬프트 복사하기
+        </button>
       </div>
     </main>
   );
