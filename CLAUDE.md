@@ -30,8 +30,8 @@ src/
   pages/            # 주소 하나 = 페이지 하나
     Home.jsx                 # 홈: 주제 칩 줄 + 고른 주제로 거른 카드 목록 (카드는 Link로 상세 이동)
     Home.module.css          # 홈 칩 줄(옆 스크롤) + 카드 목록 2열 grid + 카드 링크
-    PromptDetail.jsx         # 상세: 주소의 id로 프롬프트를 찾아 사진 · 제목 · 요약. 없으면 NotFound
-    PromptDetail.module.css  # 상세 intro (사진 ↔ 글 16, 제목 ↔ 요약 8)
+    PromptDetail.jsx         # 상세: 주소의 id로 프롬프트를 찾아 사진 · 제목 · 요약 + 아래 막대의 복사 버튼(promptText를 클립보드로). 없으면 NotFound
+    PromptDetail.module.css  # 상세 intro (사진 ↔ 글 16, 제목 ↔ 요약 8) + 화면 아래에 붙는 막대(fixed, 내용 아래 여백 96) + 복사 버튼
     NotFound.jsx             # 없는 주소 · 없는 id 안내
   components/
     Card.jsx         # 홈에서 프롬프트 하나를 보여 주는 카드 (사진 · 제목 · 요약 · 주제와 만든 사람)

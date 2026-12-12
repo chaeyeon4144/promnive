@@ -1,3 +1,6 @@
+.detail {
+  padding-bottom: 96px;
+}
 .intro {
   display: flex;
   flex-direction: column;
@@ -30,4 +33,26 @@
   font-size: var(--font-size-body);
   line-height: var(--line-height-body);
   color: var(--color-ink-soft);
+}
+.bottomBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  background-color: var(--color-paper);
+  border-top: 1px solid var(--color-line);
+  padding: var(--space-16);
+}
+.button {
+  width: 100%;
+  font-family: inherit;
+  background-color: var(--color-accent);
+  border: none;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-ink);
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-8);
+  box-shadow: 0 2px 0 var(--color-ink);
 }
