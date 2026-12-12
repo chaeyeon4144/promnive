@@ -46,4 +46,13 @@
 }
 .button {
   width: 100%;
+  font-family: inherit;
+  background-color: var(--color-accent);
+  border: none;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-ink);
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-8);
+  box-shadow: 0 2px 0 var(--color-ink);
 }
