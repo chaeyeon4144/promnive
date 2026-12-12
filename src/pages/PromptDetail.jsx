@@ -12,6 +12,10 @@ const PromptDetail = () => {
     return <NotFound />;
   }
 
+  const handleCopy = () => {
+    navigator.clipboard.writeText(prompt.promptText);
+  };
+
   return (
     <main className={styles.detail}>
       <div className={styles.intro}>
@@ -26,7 +30,7 @@ const PromptDetail = () => {
         </div>
       </div>
       <div className={styles.bottomBar}>
-        <button type="button" className={styles.button}>
+        <button type="button" className={styles.button} onClick={handleCopy}>
           프롬프트 복사하기
         </button>
       </div>
