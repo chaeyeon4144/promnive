@@ -20,13 +20,22 @@ const PromptDetail = () => {
   }
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(prompt.promptText).then(() => {
-      clearTimeout(timerRef.current);
-      setMessage("복사했어요");
-      timerRef.current = setTimeout(() => {
-        setMessage(null);
-      }, 2000);
-    });
+    navigator.clipboard
+      .writeText(prompt.promptText)
+      .then(() => {
+        clearTimeout(timerRef.current);
+        setMessage("복사했어요");
+        timerRef.current = setTimeout(() => {
+          setMessage(null);
+        }, 2000);
+      })
+      .catch(() => {
+        clearTimeout(timerRef.current);
+        setMessage("복사하지 못했어요. 다시 눌러 주세요");
+        timerRef.current = setTimeout(() => {
+          setMessage(null);
+        }, 2000);
+      });
   };
 
   return (
