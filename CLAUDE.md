@@ -30,7 +30,7 @@ src/
   pages/            # 주소 하나 = 페이지 하나
     Home.jsx                 # 홈: Header + 주제 칩 줄 + 고른 주제로 거른 카드 목록 (카드는 Link로 상세 이동)
     Home.module.css          # 홈 구역 사이 24(세로 flex gap) + 칩 줄(옆 스크롤) + 카드 목록 2열 grid + 카드 링크
-    PromptDetail.jsx         # 상세: 주소의 id로 프롬프트를 찾아 Header + 사진 · 제목 · 요약 + 아래 막대의 복사 버튼(promptText를 클립보드로). 없으면 NotFound
+    PromptDetail.jsx         # 상세: 주소의 id로 프롬프트를 찾아 Header + 사진 · 제목 · 요약 + 아래 막대의 복사 버튼(promptText를 클립보드로) + 복사 결과 Toast(성공 · 실패 문구, 2초 뒤 사라짐, 연달아 누르면 마지막 클릭부터 다시 2초). 없으면 NotFound
     PromptDetail.module.css  # 상세 구역 사이 24 + intro (사진 ↔ 글 16, 제목 ↔ 요약 8) + 화면 아래에 붙는 막대(fixed, 내용 아래 여백 96) + 복사 버튼
     NotFound.jsx             # 없는 주소 · 없는 id 안내
   components/
@@ -40,6 +40,8 @@ src/
     Card.module.css  # Card 전용 스타일 (사진 4:5, 말줄임)
     Chip.jsx         # 주제 칩 하나 (label · selected · onClick)
     Chip.module.css  # Chip 전용 스타일 (폴더 탭 모양, default / selected 색)
+    Toast.jsx        # 잠깐 떴다 사라지는 안내 (message). 언제 띄우고 끌지는 쓰는 화면이 정한다
+    Toast.module.css # 화면 아래 가운데에 뜨는 먹색 상자 (fixed, 화면 아래에서 89 = 막대 81 + 8)
   data/
     prompts.js  # mock 프롬프트 데이터 (04-flow-data의 객체 모양, 백엔드 전까지)
     topics.js   # 주제 6개 목록 ("전체"는 화면 문구라 넣지 않음)

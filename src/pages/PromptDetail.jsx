@@ -1,10 +1,16 @@
+import { useState, useRef } from "react";
 import { useParams } from "react-router";
 import { PROMPTS } from "../data/prompts";
 import Header from "../components/Header";
 import NotFound from "./NotFound";
+import Toast from "../components/Toast";
 import styles from "./PromptDetail.module.css";
 
 const PromptDetail = () => {
+  const [message, setMessage] = useState(null);
+
+  const timerRef = useRef(null);
+
   const params = useParams();
 
   const prompt = PROMPTS.find((prompt) => Number(params.id) === prompt.id);
@@ -14,7 +20,22 @@ const PromptDetail = () => {
   }
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(prompt.promptText);
+    navigator.clipboard
+      .writeText(prompt.promptText)
+      .then(() => {
+        clearTimeout(timerRef.current);
+        setMessage("복사했어요");
+        timerRef.current = setTimeout(() => {
+          setMessage(null);
+        }, 2000);
+      })
+      .catch(() => {
+        clearTimeout(timerRef.current);
+        setMessage("복사하지 못했어요. 다시 눌러 주세요");
+        timerRef.current = setTimeout(() => {
+          setMessage(null);
+        }, 2000);
+      });
   };
 
   return (
@@ -36,6 +57,7 @@ const PromptDetail = () => {
           프롬프트 복사하기
         </button>
       </div>
+      {message && <Toast message={message} />}
     </main>
   );
 };
