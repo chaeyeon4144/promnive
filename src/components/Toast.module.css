@@ -1,0 +1,14 @@
+.toast {
+  position: fixed;
+  z-index: 1;
+  bottom: 89px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-8);
+  white-space: nowrap;
+}

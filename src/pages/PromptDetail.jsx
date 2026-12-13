@@ -2,6 +2,7 @@ import { useParams } from "react-router";
 import { PROMPTS } from "../data/prompts";
 import Header from "../components/Header";
 import NotFound from "./NotFound";
+import Toast from "../components/Toast";
 import styles from "./PromptDetail.module.css";
 
 const PromptDetail = () => {
@@ -36,6 +37,7 @@ const PromptDetail = () => {
           프롬프트 복사하기
         </button>
       </div>
+      <Toast message="복사했어요" />
     </main>
   );
 };
