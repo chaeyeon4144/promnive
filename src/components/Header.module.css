@@ -1,0 +1,9 @@
+.header {
+  display: flex;
+  align-items: center;
+  padding: var(--space-16) var(--space-16) 0;
+}
+.image {
+  display: block;
+  height: 32px;
+}

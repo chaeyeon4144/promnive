@@ -1,5 +1,6 @@
 import { useParams } from "react-router";
 import { PROMPTS } from "../data/prompts";
+import Header from "../components/Header";
 import NotFound from "./NotFound";
 import styles from "./PromptDetail.module.css";
 
@@ -18,6 +19,7 @@ const PromptDetail = () => {
 
   return (
     <main className={styles.detail}>
+      <Header />
       <div className={styles.intro}>
         <img
           alt={`${prompt.title} 결과 예시`}
