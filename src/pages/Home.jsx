@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import Header from "../components/Header";
 import Chip from "../components/Chip";
 import { TOPICS } from "../data/topics";
 import Card from "../components/Card";
@@ -17,6 +18,7 @@ const Home = () => {
 
   return (
     <main>
+      <Header />
       <div className={styles.chipRow}>
         <Chip
           label="전체"
