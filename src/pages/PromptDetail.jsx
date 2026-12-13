@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useParams } from "react-router";
 import { PROMPTS } from "../data/prompts";
 import Header from "../components/Header";
@@ -6,6 +7,8 @@ import Toast from "../components/Toast";
 import styles from "./PromptDetail.module.css";
 
 const PromptDetail = () => {
+  const [message, setMessage] = useState(null);
+
   const params = useParams();
 
   const prompt = PROMPTS.find((prompt) => Number(params.id) === prompt.id);
@@ -15,7 +18,9 @@ const PromptDetail = () => {
   }
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(prompt.promptText);
+    navigator.clipboard.writeText(prompt.promptText).then(() => {
+      setMessage("복사했어요");
+    });
   };
 
   return (
@@ -37,7 +42,7 @@ const PromptDetail = () => {
           프롬프트 복사하기
         </button>
       </div>
-      <Toast message="복사했어요" />
+      {message && <Toast message={message} />}
     </main>
   );
 };
