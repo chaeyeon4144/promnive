@@ -20,6 +20,9 @@ const PromptDetail = () => {
   const handleCopy = () => {
     navigator.clipboard.writeText(prompt.promptText).then(() => {
       setMessage("복사했어요");
+      setTimeout(() => {
+        setMessage(null);
+      }, 2000);
     });
   };
 
