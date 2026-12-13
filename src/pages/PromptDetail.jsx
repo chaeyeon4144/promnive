@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useParams } from "react-router";
 import { PROMPTS } from "../data/prompts";
 import Header from "../components/Header";
@@ -8,6 +8,8 @@ import styles from "./PromptDetail.module.css";
 
 const PromptDetail = () => {
   const [message, setMessage] = useState(null);
+
+  const timerRef = useRef(null);
 
   const params = useParams();
 
@@ -19,8 +21,9 @@ const PromptDetail = () => {
 
   const handleCopy = () => {
     navigator.clipboard.writeText(prompt.promptText).then(() => {
+      clearTimeout(timerRef.current);
       setMessage("복사했어요");
-      setTimeout(() => {
+      timerRef.current = setTimeout(() => {
         setMessage(null);
       }, 2000);
     });
