@@ -17,7 +17,7 @@ const Home = () => {
   );
 
   return (
-    <main>
+    <main className={styles.home}>
       <Header />
       <div className={styles.chipRow}>
         <Chip
