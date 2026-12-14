@@ -16,6 +16,8 @@ const ATTACHMENT_LABELS = {
 const PromptDetail = () => {
   const [message, setMessage] = useState(null);
 
+  const [blankValues, setBlankValues] = useState({});
+
   const timerRef = useRef(null);
 
   const params = useParams();
@@ -45,6 +47,10 @@ const PromptDetail = () => {
           setMessage(null);
         }, 2000);
       });
+  };
+
+  const handleChange = (e) => {
+    setBlankValues({ ...blankValues, [e.target.name]: e.target.value });
   };
 
   return (
@@ -89,6 +95,8 @@ const PromptDetail = () => {
                 key={blank.name}
                 label={blank.label}
                 placeholder={`예: ${blank.example}`}
+                onChange={handleChange}
+                name={blank.name}
               />
             ))}
           </div>
