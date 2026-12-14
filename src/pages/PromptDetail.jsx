@@ -3,6 +3,7 @@ import { useParams } from "react-router";
 import { PROMPTS } from "../data/prompts";
 import Header from "../components/Header";
 import NotFound from "./NotFound";
+import Input from "../components/Input";
 import Toast from "../components/Toast";
 import styles from "./PromptDetail.module.css";
 
@@ -79,6 +80,20 @@ const PromptDetail = () => {
           </p>
         </div>
       </div>
+      {prompt.blanks.length > 0 && (
+        <section className={styles.blank}>
+          <h2 className={styles.blankTitle}>프롬프트에 넣을 내용</h2>
+          <div className={styles.fields}>
+            {prompt.blanks.map((blank) => (
+              <Input
+                key={blank.name}
+                label={blank.label}
+                placeholder={`예: ${blank.example}`}
+              />
+            ))}
+          </div>
+        </section>
+      )}
       <div className={styles.bottomBar}>
         <button type="button" className={styles.button} onClick={handleCopy}>
           프롬프트 복사하기
