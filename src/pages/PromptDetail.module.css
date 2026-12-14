@@ -25,7 +25,8 @@
 .title,
 .summary,
 .meta,
-.source {
+.source,
+.blankTitle {
   margin: 0;
 }
 .title {
@@ -54,6 +55,21 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-4);
+}
+.blank {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: 0 var(--space-16);
+}
+.blankTitle {
+  font-size: var(--font-size-title);
+  line-height: var(--line-height-title);
+}
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
 }
 .bottomBar {
   position: fixed;
