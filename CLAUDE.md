@@ -30,8 +30,8 @@ src/
   pages/            # 주소 하나 = 페이지 하나
     Home.jsx                 # 홈: Header + 주제 칩 줄 + 고른 주제로 거른 카드 목록 (카드는 Link로 상세 이동)
     Home.module.css          # 홈 구역 사이 24(세로 flex gap) + 칩 줄(옆 스크롤) + 카드 목록 2열 grid + 카드 링크
-    PromptDetail.jsx         # 상세: 주소의 id로 프롬프트를 찾아 Header + 사진 · 제목 · 요약 + 아래 막대의 복사 버튼(promptText를 클립보드로) + 복사 결과 Toast(성공 · 실패 문구, 2초 뒤 사라짐, 연달아 누르면 마지막 클릭부터 다시 2초). 없으면 NotFound
-    PromptDetail.module.css  # 상세 구역 사이 24 + intro (사진 ↔ 글 16, 제목 ↔ 요약 8) + 화면 아래에 붙는 막대(fixed, 내용 아래 여백 96) + 복사 버튼
+    PromptDetail.jsx         # 상세: 주소의 id로 프롬프트를 찾아 Header + 사진 · 제목 · 요약 · 한 줄 정보(ai · topic · 첨부 문구, 첨부 없으면 그 칸을 뺌) · 출처(instagram 있으면 새 탭 링크 + ↗, 없으면 글자만) + 아래 막대의 복사 버튼(promptText를 클립보드로) + 복사 결과 Toast(성공 · 실패 문구, 2초 뒤 사라짐, 연달아 누르면 마지막 클릭부터 다시 2초). 없으면 NotFound
+    PromptDetail.module.css  # 상세 구역 사이 24 + intro (사진 ↔ 글 16, 글 사이 8) + 한 줄 정보 · 출처 글자 + 출처 링크(inline-flex, 이름 ↔ ↗ 4) + 화면 아래에 붙는 막대(fixed, 내용 아래 여백 96) + 복사 버튼
     NotFound.jsx             # 없는 주소 · 없는 id 안내
   components/
     Header.jsx         # 홈 · 상세 맨 위 머리. 로고(/logo.svg)를 누르면 홈으로 (보관함 아이콘은 보관함 화면 때)
@@ -49,6 +49,7 @@ src/
     tokens.css  # 디자인 토큰 CSS 변수 (06-design-tokens.md· Figma Variables와 같은 이름)
 public/
   logo.svg # Figma Brand의 logo를 SVG로 내보낸 로고 (115 × 32)
+  icons/   # Figma에서 내보낸 아이콘 SVG (색을 칠한 채로). arrow-up-right.svg: 출처 링크 옆 ↗ (20 × 20, color-ink)
   images/  # mock 데이터의 사진 (백엔드 전까지). 이름: {id}-{번호}.jpg, {id}-before.jpg
 docs/
   decisions/ # 기술 결정 기록 (ADR)
