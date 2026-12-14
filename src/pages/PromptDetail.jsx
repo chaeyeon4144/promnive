@@ -6,6 +6,12 @@ import NotFound from "./NotFound";
 import Toast from "../components/Toast";
 import styles from "./PromptDetail.module.css";
 
+// attachment 값 → 화면 문구
+const ATTACHMENT_LABELS = {
+  photo: "사진 필요",
+  file: "파일 필요",
+};
+
 const PromptDetail = () => {
   const [message, setMessage] = useState(null);
 
@@ -18,6 +24,8 @@ const PromptDetail = () => {
   if (!prompt) {
     return <NotFound />;
   }
+
+  const attachmentLabel = ATTACHMENT_LABELS[prompt.attachment];
 
   const handleCopy = () => {
     navigator.clipboard
@@ -50,6 +58,25 @@ const PromptDetail = () => {
         <div className={styles.info}>
           <h1 className={styles.title}>{prompt.title}</h1>
           <p className={styles.summary}>{prompt.summary}</p>
+          <p className={styles.meta}>
+            {prompt.ai} · {prompt.topic}{" "}
+            {attachmentLabel && `· ${attachmentLabel}`}
+          </p>
+          <p className={styles.source}>
+            {prompt.creator.instagram ? (
+              <a
+                className={styles.sourceLink}
+                href={prompt.creator.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                출처 {prompt.creator.name}
+                <img src="/icons/arrow-up-right.svg" alt="" />
+              </a>
+            ) : (
+              `출처 ${prompt.creator.name}`
+            )}
+          </p>
         </div>
       </div>
       <div className={styles.bottomBar}>

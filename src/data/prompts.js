@@ -34,7 +34,7 @@ export const PROMPTS = [
     attachment: "photo",
     creator: {
       name: "프롬니브",
-      instagram: "https://www.instagram.com/c_y_",
+      instagram: "https://www.instagram.com/c_y_nee",
     },
     blanks: [
       {
@@ -110,7 +110,7 @@ export const PROMPTS = [
     attachment: null,
     creator: {
       name: "프롬니브",
-      instagram: "https://www.instagram.com/c_y_",
+      instagram: "https://www.instagram.com/c_y_nee",
     },
     blanks: [
       {
