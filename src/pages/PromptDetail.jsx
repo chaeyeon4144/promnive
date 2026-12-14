@@ -62,6 +62,21 @@ const PromptDetail = () => {
             {prompt.ai} · {prompt.topic}{" "}
             {attachmentLabel && `· ${attachmentLabel}`}
           </p>
+          <p className={styles.source}>
+            {prompt.creator.instagram ? (
+              <a
+                className={styles.sourceLink}
+                href={prompt.creator.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                출처 {prompt.creator.name}
+                <img src="/icons/arrow-up-right.svg" alt="" />
+              </a>
+            ) : (
+              `출처 ${prompt.creator.name}`
+            )}
+          </p>
         </div>
       </div>
       <div className={styles.bottomBar}>

@@ -24,7 +24,8 @@
 }
 .title,
 .summary,
-.meta {
+.meta,
+.source {
   margin: 0;
 }
 .title {
@@ -42,6 +43,17 @@
   font-size: var(--font-size-small);
   line-height: var(--line-height-small);
   color: var(--color-ink-soft);
+}
+.source {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-ink);
+}
+.sourceLink {
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
 }
 .bottomBar {
   position: fixed;
