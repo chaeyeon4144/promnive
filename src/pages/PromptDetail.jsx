@@ -37,6 +37,8 @@ const PromptDetail = () => {
         `{${blank.name}}`,
         blankValues[blank.name],
       );
+    } else if (blank.fallback) {
+      copyText = copyText.replaceAll(`{${blank.name}}`, blank.fallback);
     }
   });
 
