@@ -16,6 +16,8 @@ const ATTACHMENT_LABELS = {
 const PromptDetail = () => {
   const [message, setMessage] = useState(null);
 
+  const [blankValues, setBlankValues] = useState({});
+
   const timerRef = useRef(null);
 
   const params = useParams();
@@ -28,9 +30,19 @@ const PromptDetail = () => {
 
   const attachmentLabel = ATTACHMENT_LABELS[prompt.attachment];
 
+  let copyText = prompt.promptText;
+  prompt.blanks.forEach((blank) => {
+    if (blankValues[blank.name]) {
+      copyText = copyText.replaceAll(
+        `{${blank.name}}`,
+        blankValues[blank.name],
+      );
+    }
+  });
+
   const handleCopy = () => {
     navigator.clipboard
-      .writeText(prompt.promptText)
+      .writeText(copyText)
       .then(() => {
         clearTimeout(timerRef.current);
         setMessage("복사했어요");
@@ -45,6 +57,10 @@ const PromptDetail = () => {
           setMessage(null);
         }, 2000);
       });
+  };
+
+  const handleChange = (e) => {
+    setBlankValues({ ...blankValues, [e.target.name]: e.target.value });
   };
 
   return (
@@ -89,6 +105,8 @@ const PromptDetail = () => {
                 key={blank.name}
                 label={blank.label}
                 placeholder={`예: ${blank.example}`}
+                onChange={handleChange}
+                name={blank.name}
               />
             ))}
           </div>
