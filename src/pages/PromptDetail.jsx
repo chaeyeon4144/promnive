@@ -30,9 +30,19 @@ const PromptDetail = () => {
 
   const attachmentLabel = ATTACHMENT_LABELS[prompt.attachment];
 
+  let copyText = prompt.promptText;
+  prompt.blanks.forEach((blank) => {
+    if (blankValues[blank.name]) {
+      copyText = copyText.replaceAll(
+        `{${blank.name}}`,
+        blankValues[blank.name],
+      );
+    }
+  });
+
   const handleCopy = () => {
     navigator.clipboard
-      .writeText(prompt.promptText)
+      .writeText(copyText)
       .then(() => {
         clearTimeout(timerRef.current);
         setMessage("복사했어요");
