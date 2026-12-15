@@ -33,6 +33,16 @@
   outline: none;
   box-shadow: inset 0 0 0 1px var(--color-ink);
 }
+.input.error {
+  border-color: var(--color-error);
+  box-shadow: inset 0 0 0 1px var(--color-error);
+}
+.errorText {
+  margin: 0;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-error);
+}
 .help {
   margin: 0;
   font-size: var(--font-size-small);

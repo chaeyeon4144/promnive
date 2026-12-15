@@ -1,19 +1,23 @@
 import styles from "./Input.module.css";
 
-const Input = ({ label, placeholder, onChange, name, help }) => {
+const Input = ({ label, placeholder, onChange, name, help, error }) => {
   return (
     <div className={styles.wrap}>
       <label className={styles.field}>
         <span className={styles.label}>{label}</span>
         <input
           type="text"
-          className={styles.input}
+          className={error ? `${styles.input} ${styles.error}` : styles.input}
           placeholder={placeholder}
           onChange={onChange}
           name={name}
         />
       </label>
-      {help && <p className={styles.help}>{help}</p>}
+      {error ? (
+        <p className={styles.errorText}>{error}</p>
+      ) : (
+        help && <p className={styles.help}>{help}</p>
+      )}
     </div>
   );
 };
