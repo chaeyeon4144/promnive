@@ -140,8 +140,10 @@ export const PROMPTS = [
       },
       {
         name: "fortune",
-        label: "만세력 대운 정보 (모르면 모름 입력)",
+        label: "만세력 대운 정보",
         example: "31세 신유대운, 정인/정인",
+        help: "모르면 비워 두세요",
+        fallback: "모름",
       },
     ],
   },
@@ -389,8 +391,10 @@ export const PROMPTS = [
       },
       {
         name: "accessory",
-        label: "착용시키고 싶은 소품 (없으면 '없음')",
+        label: "착용시키고 싶은 소품",
         example: "작은 하늘색 나비넥타이",
+        help: "없으면 비워 두세요",
+        fallback: "없음",
       },
     ],
   },
