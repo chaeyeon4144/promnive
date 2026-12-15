@@ -107,6 +107,7 @@ const PromptDetail = () => {
                 placeholder={`예: ${blank.example}`}
                 onChange={handleChange}
                 name={blank.name}
+                help={blank.help}
               />
             ))}
           </div>
