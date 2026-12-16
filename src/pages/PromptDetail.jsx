@@ -75,6 +75,7 @@ const PromptDetail = () => {
 
   const handleChange = (e) => {
     setBlankValues({ ...blankValues, [e.target.name]: e.target.value });
+    setErrors({ ...errors, [e.target.name]: undefined });
   };
 
   return (
