@@ -18,7 +18,11 @@ const PromptDetail = () => {
 
   const [blankValues, setBlankValues] = useState({});
 
+  const [errors, setErrors] = useState({});
+
   const timerRef = useRef(null);
+
+  const inputRefs = useRef({});
 
   const params = useParams();
 
@@ -32,15 +36,29 @@ const PromptDetail = () => {
 
   let copyText = prompt.promptText;
   prompt.blanks.forEach((blank) => {
-    if (blankValues[blank.name]) {
+    if (blankValues[blank.name]?.trim()) {
       copyText = copyText.replaceAll(
         `{${blank.name}}`,
         blankValues[blank.name],
       );
+    } else if (blank.fallback) {
+      copyText = copyText.replaceAll(`{${blank.name}}`, blank.fallback);
     }
   });
 
   const handleCopy = () => {
+    const newErrors = {};
+    prompt.blanks.forEach((blank) => {
+      if (!blankValues[blank.name]?.trim() && !blank.fallback) {
+        newErrors[blank.name] = "입력해 주세요";
+      }
+    });
+    setErrors(newErrors);
+    if (Object.keys(newErrors).length > 0) {
+      const firstName = Object.keys(newErrors)[0];
+      inputRefs.current[firstName].focus();
+      return;
+    }
     navigator.clipboard
       .writeText(copyText)
       .then(() => {
@@ -61,6 +79,7 @@ const PromptDetail = () => {
 
   const handleChange = (e) => {
     setBlankValues({ ...blankValues, [e.target.name]: e.target.value });
+    setErrors({ ...errors, [e.target.name]: undefined });
   };
 
   return (
@@ -107,6 +126,11 @@ const PromptDetail = () => {
                 placeholder={`예: ${blank.example}`}
                 onChange={handleChange}
                 name={blank.name}
+                help={blank.help}
+                error={errors[blank.name]}
+                ref={(el) => {
+                  inputRefs.current[blank.name] = el;
+                }}
               />
             ))}
           </div>
