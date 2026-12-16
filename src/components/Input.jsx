@@ -1,6 +1,6 @@
 import styles from "./Input.module.css";
 
-const Input = ({ label, placeholder, onChange, name, help, error }) => {
+const Input = ({ label, placeholder, onChange, name, help, error, ref }) => {
   return (
     <div className={styles.wrap}>
       <label className={styles.field}>
@@ -11,6 +11,7 @@ const Input = ({ label, placeholder, onChange, name, help, error }) => {
           placeholder={placeholder}
           onChange={onChange}
           name={name}
+          ref={ref}
         />
       </label>
       {error ? (

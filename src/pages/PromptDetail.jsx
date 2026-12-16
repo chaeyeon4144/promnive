@@ -22,6 +22,8 @@ const PromptDetail = () => {
 
   const timerRef = useRef(null);
 
+  const inputRefs = useRef({});
+
   const params = useParams();
 
   const prompt = PROMPTS.find((prompt) => Number(params.id) === prompt.id);
@@ -53,6 +55,8 @@ const PromptDetail = () => {
     });
     setErrors(newErrors);
     if (Object.keys(newErrors).length > 0) {
+      const firstName = Object.keys(newErrors)[0];
+      inputRefs.current[firstName].focus();
       return;
     }
     navigator.clipboard
@@ -124,6 +128,9 @@ const PromptDetail = () => {
                 name={blank.name}
                 help={blank.help}
                 error={errors[blank.name]}
+                ref={(el) => {
+                  inputRefs.current[blank.name] = el;
+                }}
               />
             ))}
           </div>
