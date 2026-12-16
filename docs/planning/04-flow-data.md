@@ -191,6 +191,8 @@ blanks: [
 - TODO: 사진을 넣을 때(카드 디자인 이슈) `public/images/`에 `{id}-{번호}.jpg` · `{id}-before.jpg` 이름으로 넣고 데이터에는 `"/images/1-1.jpg"`처럼 주소로 적는다. 넣기 전에 **위치 정보(EXIF) 제거**, 가로 1080px · 300KB 안쪽으로 줄이기, `.HEIC`는 jpg로 바꾸기
 - TODO: 저장해 둔 프롬프트를 운영자가 지우면 보관함에서 어떻게 보일지 (id는 있는데 프롬프트가 없는 경우)
 - TODO: AI별 사이트 주소와 프롬프트 미리 채우기 가능 여부 (PRD TODO와 같음)
+- TODO: 한 프롬프트가 여러 AI(예: ChatGPT · Gemini)에서 되면 `ai`를 목록으로 바꿀지. AI 바로가기 이슈에서 정한다 ([참고 분석](../research/01-ai-trend-guides.md))
+- TODO: 사진이 2장 이상이거나 순서 · 조건(예: "얼굴이 정면으로")이 중요한 프롬프트를 넣을 때, `attachment` 하나로 부족하면 개수 · 안내를 담을 칸을 정한다 ([참고 분석](../research/01-ai-trend-guides.md))
 
 ## 다음 단계
 
