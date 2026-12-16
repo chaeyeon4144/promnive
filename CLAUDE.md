@@ -30,7 +30,7 @@ src/
   pages/            # 주소 하나 = 페이지 하나
     Home.jsx                 # 홈: Header + 주제 칩 줄 + 고른 주제로 거른 카드 목록 (카드는 Link로 상세 이동)
     Home.module.css          # 홈 구역 사이 24(세로 flex gap) + 칩 줄(옆 스크롤) + 카드 목록 2열 grid + 카드 링크
-    PromptDetail.jsx         # 상세: 주소의 id로 프롬프트를 찾아 Header + 사진 · 제목 · 요약 · 한 줄 정보(ai · topic · 첨부 문구, 첨부 없으면 그 칸을 뺌) · 출처(instagram 있으면 새 탭 링크 + ↗, 없으면 글자만) + 입력칸 구역("프롬프트에 넣을 내용" + blanks.map으로 Input, key는 blank.name, 빈칸 없으면 구역째 숨김. 입력값은 blankValues state 하나에 { 빈칸 name: 입력값 }으로 기억) + 아래 막대의 복사 버튼(copyText를 클립보드로. copyText는 promptText의 {name} 자리를 입력값으로 바꾼 파생값, 비운 칸은 {name} 그대로) + 복사 결과 Toast(성공 · 실패 문구, 2초 뒤 사라짐, 연달아 누르면 마지막 클릭부터 다시 2초). 없으면 NotFound
+    PromptDetail.jsx         # 상세: 주소의 id로 프롬프트를 찾아 Header + 사진 · 제목 · 요약 · 한 줄 정보(ai · topic · 첨부 문구, 첨부 없으면 그 칸을 뺌) · 출처(instagram 있으면 새 탭 링크 + ↗, 없으면 글자만) + 입력칸 구역("프롬프트에 넣을 내용" + blanks.map으로 Input, key는 blank.name, help는 blank.help, 빈칸 없으면 구역째 숨김. 입력값은 blankValues state 하나에 { 빈칸 name: 입력값 }으로 기억. 진짜 입력칸은 inputRefs(useRef) 하나에 { 빈칸 name: input }으로 ref 콜백이 모음) + 아래 막대의 복사 버튼(copyText를 클립보드로. copyText는 promptText의 {name} 자리를 입력값으로 바꾼 파생값, 비운 칸(띄어쓰기만 쳐도 비운 칸)은 fallback이 있으면 그 말, 없으면 {name} 그대로) + 복사 전 빈칸 검사(fallback 없는 칸이 비었으면 복사하지 않고 errors state에 { 빈칸 name: "입력해 주세요" }를 넣어 그 칸에 보여 주고, 첫 번째 빈칸으로 focus. 글자를 치면 그 칸 오류만 지움) + 복사 결과 Toast(성공 · 실패 문구, 2초 뒤 사라짐, 연달아 누르면 마지막 클릭부터 다시 2초). 없으면 NotFound
     PromptDetail.module.css  # 상세 구역 사이 24 + intro (사진 ↔ 글 16, 글 사이 8) + 한 줄 정보 · 출처 글자 + 출처 링크(inline-flex, 이름 ↔ ↗ 4) + 입력칸 구역 두 겹(blank: 제목 ↔ 칸 12, fields: 칸끼리 16) + 화면 아래에 붙는 막대(fixed, 내용 아래 여백 96) + 복사 버튼
     NotFound.jsx             # 없는 주소 · 없는 id 안내
   components/
@@ -42,10 +42,10 @@ src/
     Chip.module.css  # Chip 전용 스타일 (폴더 탭 모양, default / selected 색)
     Toast.jsx        # 잠깐 떴다 사라지는 안내 (message). 언제 띄우고 끌지는 쓰는 화면이 정한다
     Toast.module.css # 화면 아래 가운데에 뜨는 먹색 상자 (fixed, 화면 아래에서 89 = 막대 81 + 8)
-    Input.jsx        # 라벨 + 입력칸 한 세트 (label · placeholder · name · onChange). <label>로 감싸서 라벨을 눌러도 커서가 간다
-    Input.module.css # 라벨 small Bold ↔ 상자 8, 상자 높이 48 · 테두리 1px · 글자 16(아이폰 확대 방지). 누르면 inset 그림자로 2px처럼 (크기 그대로)
+    Input.jsx        # 라벨 + 입력칸 + 아래 한 줄 (label · placeholder · name · onChange · help · error · ref). <label>로 감싸서 라벨을 눌러도 커서가 간다. 아래 한 줄은 error가 있으면 오류 글자, 없으면 help(있을 때만). ref는 안쪽 <input>에 그대로 단다 (React 19라 forwardRef 없이 prop)
+    Input.module.css # wrap(라벨 묶음 ↔ 아래 한 줄 8) + 라벨 small Bold ↔ 상자 8, 상자 높이 48 · 테두리 1px · 글자 16(아이폰 확대 방지). 누르면 inset 그림자로 2px처럼 (크기 그대로). 오류면 color-error 테두리 + 그림자(focus보다 뒤에 둬서 이김) + 빨간 오류 글자, 도움말은 small · ink-soft
   data/
-    prompts.js  # mock 프롬프트 데이터 (04-flow-data의 객체 모양, 백엔드 전까지)
+    prompts.js  # mock 프롬프트 데이터 (04-flow-data의 객체 모양, 백엔드 전까지). 빈칸의 help(입력칸 아래 도움말) · fallback(비워 두면 대신 넣을 말, 있으면 몰라도 되는 칸)은 필요한 칸에만
     topics.js   # 주제 6개 목록 ("전체"는 화면 문구라 넣지 않음)
   styles/
     tokens.css  # 디자인 토큰 CSS 변수 (06-design-tokens.md· Figma Variables와 같은 이름)
