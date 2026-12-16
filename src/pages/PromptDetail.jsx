@@ -34,7 +34,7 @@ const PromptDetail = () => {
 
   let copyText = prompt.promptText;
   prompt.blanks.forEach((blank) => {
-    if (blankValues[blank.name]) {
+    if (blankValues[blank.name]?.trim()) {
       copyText = copyText.replaceAll(
         `{${blank.name}}`,
         blankValues[blank.name],
@@ -47,7 +47,7 @@ const PromptDetail = () => {
   const handleCopy = () => {
     const newErrors = {};
     prompt.blanks.forEach((blank) => {
-      if (!blankValues[blank.name] && !blank.fallback) {
+      if (!blankValues[blank.name]?.trim() && !blank.fallback) {
         newErrors[blank.name] = "입력해 주세요";
       }
     });
