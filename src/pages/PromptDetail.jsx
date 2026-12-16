@@ -18,6 +18,8 @@ const PromptDetail = () => {
 
   const [blankValues, setBlankValues] = useState({});
 
+  const [errors, setErrors] = useState({});
+
   const timerRef = useRef(null);
 
   const params = useParams();
@@ -43,6 +45,16 @@ const PromptDetail = () => {
   });
 
   const handleCopy = () => {
+    const newErrors = {};
+    prompt.blanks.forEach((blank) => {
+      if (!blankValues[blank.name] && !blank.fallback) {
+        newErrors[blank.name] = "입력해 주세요";
+      }
+    });
+    setErrors(newErrors);
+    if (Object.keys(newErrors).length > 0) {
+      return;
+    }
     navigator.clipboard
       .writeText(copyText)
       .then(() => {
@@ -110,6 +122,7 @@ const PromptDetail = () => {
                 onChange={handleChange}
                 name={blank.name}
                 help={blank.help}
+                error={errors[blank.name]}
               />
             ))}
           </div>
