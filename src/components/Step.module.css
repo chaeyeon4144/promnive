@@ -1,0 +1,22 @@
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+.tab {
+  width: 28px;
+  height: 24px;
+  flex-shrink: 0;
+  font-weight: bold;
+  color: var(--color-ink);
+  text-align: center;
+  line-height: 24px; /* 탭 높이와 같게 → 글자 세로 가운데 */
+  font-size: var(--font-size-caption);
+  border-radius: var(--radius-8) var(--radius-8) 0 0;
+  background-color: var(--color-line);
+}
+.text {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-ink);
+}
