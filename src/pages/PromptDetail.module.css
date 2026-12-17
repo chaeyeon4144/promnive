@@ -82,6 +82,21 @@
   flex-direction: column;
   gap: var(--space-8);
 }
+.aiLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 44px;
+  padding: 0 var(--space-16);
+  border: 1px solid var(--color-ink-soft);
+  background-color: var(--color-paper);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  font-weight: bold;
+  color: var(--color-ink);
+  text-decoration: none;
+  border-radius: var(--radius-8);
+}
 .bottomBar {
   position: fixed;
   bottom: 0;

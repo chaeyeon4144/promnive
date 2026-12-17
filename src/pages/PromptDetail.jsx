@@ -20,6 +20,11 @@ const ATTACHMENT_ACTIONS = {
   file: "파일을 첨부해요",
 };
 
+// ai 이름 → AI 사이트 주소
+const AI_LINKS = {
+  ChatGPT: "https://chatgpt.com/",
+};
+
 const PromptDetail = () => {
   const [message, setMessage] = useState(null);
 
@@ -49,6 +54,8 @@ const PromptDetail = () => {
     `${prompt.ai}에서 ${attachmentAction}`,
     "붙여 넣고 보내요",
   ];
+
+  const aiLink = AI_LINKS[prompt.ai];
 
   let copyText = prompt.promptText;
   prompt.blanks.forEach((blank) => {
@@ -160,7 +167,20 @@ const PromptDetail = () => {
               number={String(index + 1).padStart(2, "0")}
               text={step}
               key={index}
-            />
+            >
+              {/* 02번에만 AI 열기 */}
+              {index === 1 && (
+                <a
+                  className={styles.aiLink}
+                  href={aiLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {prompt.ai} 열기
+                  <img src="/icons/arrow-up-right.svg" alt="" />
+                </a>
+              )}
+            </Step>
           ))}
         </ol>
       </section>

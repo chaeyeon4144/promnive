@@ -30,8 +30,8 @@ src/
   pages/            # 주소 하나 = 페이지 하나
     Home.jsx                 # 홈: Header + 주제 칩 줄 + 고른 주제로 거른 카드 목록 (카드는 Link로 상세 이동)
     Home.module.css          # 홈 구역 사이 24(세로 flex gap) + 칩 줄(옆 스크롤) + 카드 목록 2열 grid + 카드 링크
-    PromptDetail.jsx         # 상세: 주소의 id로 프롬프트를 찾아 Header + 사진 · 제목 · 요약 · 한 줄 정보(ai · topic · 첨부 문구, 첨부 없으면 그 칸을 뺌) · 출처(instagram 있으면 새 탭 링크 + ↗, 없으면 글자만) + 입력칸 구역("프롬프트에 넣을 내용" + blanks.map으로 Input, key는 blank.name, help는 blank.help, 빈칸 없으면 구역째 숨김. 입력값은 blankValues state 하나에 { 빈칸 name: 입력값 }으로 기억. 진짜 입력칸은 inputRefs(useRef) 하나에 { 빈칸 name: input }으로 ref 콜백이 모음) + 이용 방법 구역("이용 방법" + <ol>에 steps.map으로 Step 3개, 번호는 index로 "01", key는 index. 빈칸이 없어도 늘 보임. steps는 [복사 · {ai}에서 + 02번 할 일 · 붙여 넣기] 파생값, 02번 할 일은 ATTACHMENT_ACTIONS 표에서 찾고 첨부가 없으면 "새 채팅을 열어요") + 아래 막대의 복사 버튼(copyText를 클립보드로. copyText는 promptText의 {name} 자리를 입력값으로 바꾼 파생값, 비운 칸(띄어쓰기만 쳐도 비운 칸)은 fallback이 있으면 그 말, 없으면 {name} 그대로) + 복사 전 빈칸 검사(fallback 없는 칸이 비었으면 복사하지 않고 errors state에 { 빈칸 name: "입력해 주세요" }를 넣어 그 칸에 보여 주고, 첫 번째 빈칸으로 focus. 글자를 치면 그 칸 오류만 지움) + 복사 결과 Toast(성공 · 실패 문구, 2초 뒤 사라짐, 연달아 누르면 마지막 클릭부터 다시 2초). 없으면 NotFound
-    PromptDetail.module.css  # 상세 구역 사이 24 + intro (사진 ↔ 글 16, 글 사이 8) + 한 줄 정보 · 출처 글자 + 출처 링크(inline-flex, 이름 ↔ ↗ 4) + 입력칸 구역 두 겹(blank: 제목 ↔ 칸 12, fields: 칸끼리 16) + 이용 방법 구역 두 겹(howTo는 blank와 같은 규칙으로 묶음, steps: ol 기본 번호 · 여백 지우고 단계끼리 8) + 화면 아래에 붙는 막대(fixed, 내용 아래 여백 96) + 복사 버튼
+    PromptDetail.jsx         # 상세: 주소의 id로 프롬프트를 찾아 Header + 사진 · 제목 · 요약 · 한 줄 정보(ai · topic · 첨부 문구, 첨부 없으면 그 칸을 뺌) · 출처(instagram 있으면 새 탭 링크 + ↗, 없으면 글자만) + 입력칸 구역("프롬프트에 넣을 내용" + blanks.map으로 Input, key는 blank.name, help는 blank.help, 빈칸 없으면 구역째 숨김. 입력값은 blankValues state 하나에 { 빈칸 name: 입력값 }으로 기억. 진짜 입력칸은 inputRefs(useRef) 하나에 { 빈칸 name: input }으로 ref 콜백이 모음) + 이용 방법 구역("이용 방법" + <ol>에 steps.map으로 Step 3개, 번호는 index로 "01", key는 index. 빈칸이 없어도 늘 보임. steps는 [복사 · {ai}에서 + 02번 할 일 · 붙여 넣기] 파생값, 02번 할 일은 ATTACHMENT_ACTIONS 표에서 찾고 첨부가 없으면 "새 채팅을 열어요". 02번에만 children으로 "{ai} 열기 ↗" 버튼 링크(AI_LINKS 표에서 ai 이름으로 주소를 찾아 새 탭)) + 아래 막대의 복사 버튼(copyText를 클립보드로. copyText는 promptText의 {name} 자리를 입력값으로 바꾼 파생값, 비운 칸(띄어쓰기만 쳐도 비운 칸)은 fallback이 있으면 그 말, 없으면 {name} 그대로) + 복사 전 빈칸 검사(fallback 없는 칸이 비었으면 복사하지 않고 errors state에 { 빈칸 name: "입력해 주세요" }를 넣어 그 칸에 보여 주고, 첫 번째 빈칸으로 focus. 글자를 치면 그 칸 오류만 지움) + 복사 결과 Toast(성공 · 실패 문구, 2초 뒤 사라짐, 연달아 누르면 마지막 클릭부터 다시 2초). 없으면 NotFound
+    PromptDetail.module.css  # 상세 구역 사이 24 + intro (사진 ↔ 글 16, 글 사이 8) + 한 줄 정보 · 출처 글자 + 출처 링크(inline-flex, 이름 ↔ ↗ 4) + 입력칸 구역 두 겹(blank: 제목 ↔ 칸 12, fields: 칸끼리 16) + 이용 방법 구역 두 겹(howTo는 blank와 같은 규칙으로 묶음, steps: ol 기본 번호 · 여백 지우고 단계끼리 8) + AI 열기 버튼 링크(aiLink: inline-flex, 높이 44 · 좌우 16, ink-soft 테두리 1px, small-bold, 밑줄 지움) + 화면 아래에 붙는 막대(fixed, 내용 아래 여백 96) + 복사 버튼
     NotFound.jsx             # 없는 주소 · 없는 id 안내
   components/
     Header.jsx         # 홈 · 상세 맨 위 머리. 로고(/logo.svg)를 누르면 홈으로 (보관함 아이콘은 보관함 화면 때)
@@ -40,8 +40,8 @@ src/
     Card.module.css  # Card 전용 스타일 (사진 4:5, 말줄임)
     Chip.jsx         # 주제 칩 하나 (label · selected · onClick)
     Chip.module.css  # Chip 전용 스타일 (폴더 탭 모양, default / selected 색)
-    Step.jsx         # 이용 방법 단계 한 줄 <li> (number · text). <ol> 안에서 map으로 반복된다
-    Step.module.css  # 번호 탭 ↔ 문장 12(가로, 위 정렬). 번호 탭 28 × 24 고정 · 위 두 모서리만 둥근 폴더 탭 · caption Bold(line-height 24로 세로 가운데), 문장 body
+    Step.jsx         # 이용 방법 단계 한 줄 <li> (number · text · children). 문장 아래에 children(예: 02번의 AI 열기 버튼)을 보여 준다. <ol> 안에서 map으로 반복된다
+    Step.module.css  # 번호 탭 ↔ content 12(가로, 위 정렬). content는 문장 ↔ children 8(세로, flex-start라 버튼이 글자만큼 너비). 번호 탭 28 × 24 고정 · 위 두 모서리만 둥근 폴더 탭 · caption Bold(line-height 24로 세로 가운데), 문장 body
     Toast.jsx        # 잠깐 떴다 사라지는 안내 (message). 언제 띄우고 끌지는 쓰는 화면이 정한다
     Toast.module.css # 화면 아래 가운데에 뜨는 먹색 상자 (fixed, 화면 아래에서 89 = 막대 81 + 8)
     Input.jsx        # 라벨 + 입력칸 + 아래 한 줄 (label · placeholder · name · onChange · help · error · ref). <label>로 감싸서 라벨을 눌러도 커서가 간다. 아래 한 줄은 error가 있으면 오류 글자, 없으면 help(있을 때만). ref는 안쪽 <input>에 그대로 단다 (React 19라 forwardRef 없이 prop)
