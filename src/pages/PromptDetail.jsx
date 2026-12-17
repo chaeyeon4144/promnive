@@ -1,11 +1,12 @@
 import { useState, useRef } from "react";
-import { useParams } from "react-router";
+import { useParams, Link } from "react-router";
 import { PROMPTS } from "../data/prompts";
 import Header from "../components/Header";
 import NotFound from "./NotFound";
 import Input from "../components/Input";
 import Toast from "../components/Toast";
 import Step from "../components/Step";
+import Card from "../components/Card";
 import styles from "./PromptDetail.module.css";
 
 // attachment 값 → 화면 문구
@@ -56,6 +57,11 @@ const PromptDetail = () => {
   ];
 
   const aiLink = AI_LINKS[prompt.ai];
+
+  // 같은 주제, 자기 빼고, 최대 2개
+  const relatedPrompts = PROMPTS.filter(
+    (item) => item.topic === prompt.topic && item.id !== prompt.id,
+  ).slice(0, 2);
 
   let copyText = prompt.promptText;
   prompt.blanks.forEach((blank) => {
@@ -184,6 +190,26 @@ const PromptDetail = () => {
           ))}
         </ol>
       </section>
+      {relatedPrompts.length > 0 && (
+        <section className={styles.related}>
+          <h2 className={styles.relatedTitle}>비슷한 프롬프트</h2>
+          <ul className={styles.cardList}>
+            {relatedPrompts.map((item) => (
+              <li key={item.id}>
+                <Link to={`/prompts/${item.id}`} className={styles.cardLink}>
+                  <Card
+                    image={item.images[0]}
+                    title={item.title}
+                    summary={item.summary}
+                    topic={item.topic}
+                    creatorName={item.creator.name}
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <div className={styles.bottomBar}>
         <button type="button" className={styles.button} onClick={handleCopy}>
           프롬프트 복사하기
