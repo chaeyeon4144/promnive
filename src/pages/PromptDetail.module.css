@@ -26,7 +26,8 @@
 .summary,
 .meta,
 .source,
-.blankTitle {
+.blankTitle,
+.howToTitle {
   margin: 0;
 }
 .title {
@@ -56,13 +57,15 @@
   align-items: center;
   gap: var(--space-4);
 }
-.blank {
+.blank,
+.howTo {
   display: flex;
   flex-direction: column;
   gap: var(--space-12);
   padding: 0 var(--space-16);
 }
-.blankTitle {
+.blankTitle,
+.howToTitle {
   font-size: var(--font-size-title);
   line-height: var(--line-height-title);
 }
@@ -70,6 +73,14 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-16);
+}
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
 }
 .bottomBar {
   position: fixed;

@@ -5,12 +5,19 @@ import Header from "../components/Header";
 import NotFound from "./NotFound";
 import Input from "../components/Input";
 import Toast from "../components/Toast";
+import Step from "../components/Step";
 import styles from "./PromptDetail.module.css";
 
 // attachment 값 → 화면 문구
 const ATTACHMENT_LABELS = {
   photo: "사진 필요",
   file: "파일 필요",
+};
+
+// attachment 값 → 이용 방법 02번에서 할 일
+const ATTACHMENT_ACTIONS = {
+  photo: "사진을 첨부해요",
+  file: "파일을 첨부해요",
 };
 
 const PromptDetail = () => {
@@ -33,6 +40,15 @@ const PromptDetail = () => {
   }
 
   const attachmentLabel = ATTACHMENT_LABELS[prompt.attachment];
+
+  const attachmentAction =
+    ATTACHMENT_ACTIONS[prompt.attachment] || "새 채팅을 열어요";
+
+  const steps = [
+    "프롬프트 복사하기 버튼을 눌러요",
+    `${prompt.ai}에서 ${attachmentAction}`,
+    "붙여 넣고 보내요",
+  ];
 
   let copyText = prompt.promptText;
   prompt.blanks.forEach((blank) => {
@@ -136,6 +152,18 @@ const PromptDetail = () => {
           </div>
         </section>
       )}
+      <section className={styles.howTo}>
+        <h2 className={styles.howToTitle}>이용 방법</h2>
+        <ol className={styles.steps}>
+          {steps.map((step, index) => (
+            <Step
+              number={String(index + 1).padStart(2, "0")}
+              text={step}
+              key={index}
+            />
+          ))}
+        </ol>
+      </section>
       <div className={styles.bottomBar}>
         <button type="button" className={styles.button} onClick={handleCopy}>
           프롬프트 복사하기
