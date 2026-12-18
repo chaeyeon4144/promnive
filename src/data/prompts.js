@@ -31,7 +31,9 @@ export const PROMPTS = [
     beforeImage: "/images/1-before.jpg",
     topic: "셀피",
     ai: "ChatGPT",
-    attachment: "photo",
+    uploads: [
+      { type: "photo", label: "내 얼굴 사진", help: "얼굴은 정면으로" },
+    ],
     creator: {
       name: "프롬니브",
       instagram: "https://www.instagram.com/c_y_nee",
@@ -107,7 +109,7 @@ export const PROMPTS = [
     beforeImage: null,
     topic: "사주",
     ai: "ChatGPT",
-    attachment: null,
+    uploads: [],
     creator: {
       name: "프롬니브",
       instagram: "https://www.instagram.com/c_y_nee",
@@ -178,7 +180,13 @@ export const PROMPTS = [
     beforeImage: "/images/3-before.jpg",
     topic: "셀피",
     ai: "ChatGPT",
-    attachment: "photo",
+    uploads: [
+      {
+        type: "photo",
+        label: "내 얼굴 사진",
+        help: "얼굴은 정면으로",
+      },
+    ],
     creator: {
       name: "모아",
       instagram: null,
@@ -241,7 +249,13 @@ export const PROMPTS = [
     beforeImage: "/images/4-before.jpg",
     topic: "연애",
     ai: "ChatGPT",
-    attachment: "photo",
+    uploads: [
+      {
+        type: "photo",
+        label: "커플 사진",
+        help: "두 사람 얼굴이 다 보이게",
+      },
+    ],
     creator: {
       name: "유하",
       instagram: null,
@@ -330,7 +344,13 @@ export const PROMPTS = [
     beforeImage: null,
     topic: "연애",
     ai: "ChatGPT",
-    attachment: "file",
+    uploads: [
+      {
+        type: "file",
+        label: "카톡 대화 파일",
+        help: "대화 내보내기로 저장한 파일",
+      },
+    ],
     creator: {
       name: "소소",
       instagram: null,
@@ -378,7 +398,13 @@ export const PROMPTS = [
     beforeImage: "/images/6-before.jpg",
     topic: "반려동물",
     ai: "ChatGPT",
-    attachment: "photo",
+    uploads: [
+      {
+        type: "photo",
+        label: "반려동물 사진",
+        help: "얼굴 · 귀 모양이 잘 보이게",
+      },
+    ],
     creator: {
       name: "몽글",
       instagram: null,
@@ -445,7 +471,13 @@ export const PROMPTS = [
     beforeImage: null,
     topic: "반려동물",
     ai: "ChatGPT",
-    attachment: "photo",
+    uploads: [
+      {
+        type: "photo",
+        label: "반려동물 사진",
+        help: "얼굴이 잘 보이게",
+      },
+    ],
     creator: {
       name: "누누",
       instagram: null,
@@ -541,7 +573,7 @@ export const PROMPTS = [
     beforeImage: null,
     topic: "나 분석",
     ai: "ChatGPT",
-    attachment: null,
+    uploads: [],
     creator: {
       name: "하루",
       instagram: null,
