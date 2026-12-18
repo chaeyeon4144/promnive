@@ -121,27 +121,31 @@ const PromptDetail = () => {
           className={styles.image}
         />
         <div className={styles.info}>
-          <h1 className={styles.title}>{prompt.title}</h1>
-          <p className={styles.summary}>{prompt.summary}</p>
-          <p className={styles.meta}>
-            {prompt.ai} · {prompt.topic}{" "}
-            {attachmentLabel && `· ${attachmentLabel}`}
-          </p>
-          <p className={styles.source}>
-            {prompt.creator.instagram ? (
-              <a
-                className={styles.sourceLink}
-                href={prompt.creator.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                출처 {prompt.creator.name}
-                <img src="/icons/arrow-up-right.svg" alt="" />
-              </a>
-            ) : (
-              `출처 ${prompt.creator.name}`
-            )}
-          </p>
+          <div className={styles.heading}>
+            <h1 className={styles.title}>{prompt.title}</h1>
+            <p className={styles.summary}>{prompt.summary}</p>
+          </div>
+          <div className={styles.details}>
+            <p className={styles.meta}>
+              {prompt.ai} · {prompt.topic}{" "}
+              {attachmentLabel && `· ${attachmentLabel}`}
+            </p>
+            <p className={styles.source}>
+              {prompt.creator.instagram ? (
+                <a
+                  className={styles.sourceLink}
+                  href={prompt.creator.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  출처 {prompt.creator.name}
+                  <img src="/icons/arrow-up-right.svg" alt="" />
+                </a>
+              ) : (
+                `출처 ${prompt.creator.name}`
+              )}
+            </p>
+          </div>
         </div>
       </div>
       {prompt.blanks.length > 0 && (

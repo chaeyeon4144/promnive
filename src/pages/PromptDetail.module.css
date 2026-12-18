@@ -1,13 +1,16 @@
 .detail {
   display: flex;
   flex-direction: column;
-  gap: var(--space-24);
+  gap: var(--space-32);
   padding-bottom: 96px;
+}
+.detail:has(.related) {
+  padding-bottom: 0;
 }
 .intro {
   display: flex;
   flex-direction: column;
-  gap: var(--space-16);
+  gap: var(--space-24);
   padding: 0 var(--space-16);
 }
 .image {
@@ -20,6 +23,12 @@
 .info {
   display: flex;
   flex-direction: column;
+  gap: var(--space-16);
+}
+.heading,
+.details {
+  display: flex;
+  flex-direction: column;
   gap: var(--space-8);
 }
 .title,
@@ -27,8 +36,7 @@
 .meta,
 .source,
 .blankTitle,
-.howToTitle,
-.relatedTitle {
+.howToTitle {
   margin: 0;
 }
 .title {
@@ -59,8 +67,7 @@
   gap: var(--space-4);
 }
 .blank,
-.howTo,
-.related {
+.howTo {
   display: flex;
   flex-direction: column;
   gap: var(--space-12);
@@ -106,7 +113,27 @@
   gap: var(--space-24) var(--space-12);
   list-style: none;
   margin: 0;
-  padding: 0;
+  background-color: var(--color-line);
+  border-top: 1px solid var(--color-deco);
+  padding: var(--space-16) var(--space-16) 96px;
+}
+.related {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--space-16);
+}
+.relatedTitle {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  margin: 0 0 -1px var(--space-16);
+  padding: 0 var(--space-16);
+  position: relative;
+  background-color: var(--color-line);
+  border: 1px solid var(--color-deco);
+  border-bottom: none;
+  border-radius: var(--radius-8) var(--radius-8) 0 0;
 }
 .cardLink {
   color: inherit;
