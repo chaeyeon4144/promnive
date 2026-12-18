@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useParams, Link } from "react-router";
 import { PROMPTS } from "../data/prompts";
 import Header from "../components/Header";
@@ -42,6 +42,11 @@ const PromptDetailContent = () => {
   const timerRef = useRef(null);
 
   const inputRefs = useRef({});
+
+  // 화면이 새로 태어날 때 (다른 프롬프트로 올 때) 맨 위에서 시작
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const params = useParams();
 
