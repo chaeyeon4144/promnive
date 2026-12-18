@@ -26,7 +26,13 @@ const AI_LINKS = {
   ChatGPT: "https://chatgpt.com/",
 };
 
+// 주소의 번호를 이름표(key)로 줘서, 다른 프롬프트로 가면 화면을 새로 만든다
 const PromptDetail = () => {
+  const params = useParams();
+  return <PromptDetailContent key={params.id} />;
+};
+
+const PromptDetailContent = () => {
   const [message, setMessage] = useState(null);
 
   const [blankValues, setBlankValues] = useState({});
