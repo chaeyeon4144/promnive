@@ -1,11 +1,12 @@
-import { useState, useRef } from "react";
-import { useParams } from "react-router";
+import { useState, useRef, useEffect } from "react";
+import { useParams, Link } from "react-router";
 import { PROMPTS } from "../data/prompts";
 import Header from "../components/Header";
 import NotFound from "./NotFound";
 import Input from "../components/Input";
 import Toast from "../components/Toast";
 import Step from "../components/Step";
+import Card from "../components/Card";
 import styles from "./PromptDetail.module.css";
 
 // attachment 값 → 화면 문구
@@ -25,7 +26,13 @@ const AI_LINKS = {
   ChatGPT: "https://chatgpt.com/",
 };
 
+// 주소의 번호를 이름표(key)로 줘서, 다른 프롬프트로 가면 화면을 새로 만든다
 const PromptDetail = () => {
+  const params = useParams();
+  return <PromptDetailContent key={params.id} />;
+};
+
+const PromptDetailContent = () => {
   const [message, setMessage] = useState(null);
 
   const [blankValues, setBlankValues] = useState({});
@@ -35,6 +42,11 @@ const PromptDetail = () => {
   const timerRef = useRef(null);
 
   const inputRefs = useRef({});
+
+  // 화면이 새로 태어날 때 (다른 프롬프트로 올 때) 맨 위에서 시작
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const params = useParams();
 
@@ -56,6 +68,11 @@ const PromptDetail = () => {
   ];
 
   const aiLink = AI_LINKS[prompt.ai];
+
+  // 같은 주제, 자기 빼고, 최대 2개
+  const relatedPrompts = PROMPTS.filter(
+    (item) => item.topic === prompt.topic && item.id !== prompt.id,
+  ).slice(0, 2);
 
   let copyText = prompt.promptText;
   prompt.blanks.forEach((blank) => {
@@ -115,27 +132,31 @@ const PromptDetail = () => {
           className={styles.image}
         />
         <div className={styles.info}>
-          <h1 className={styles.title}>{prompt.title}</h1>
-          <p className={styles.summary}>{prompt.summary}</p>
-          <p className={styles.meta}>
-            {prompt.ai} · {prompt.topic}{" "}
-            {attachmentLabel && `· ${attachmentLabel}`}
-          </p>
-          <p className={styles.source}>
-            {prompt.creator.instagram ? (
-              <a
-                className={styles.sourceLink}
-                href={prompt.creator.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                출처 {prompt.creator.name}
-                <img src="/icons/arrow-up-right.svg" alt="" />
-              </a>
-            ) : (
-              `출처 ${prompt.creator.name}`
-            )}
-          </p>
+          <div className={styles.heading}>
+            <h1 className={styles.title}>{prompt.title}</h1>
+            <p className={styles.summary}>{prompt.summary}</p>
+          </div>
+          <div className={styles.details}>
+            <p className={styles.meta}>
+              {prompt.ai} · {prompt.topic}{" "}
+              {attachmentLabel && `· ${attachmentLabel}`}
+            </p>
+            <p className={styles.source}>
+              {prompt.creator.instagram ? (
+                <a
+                  className={styles.sourceLink}
+                  href={prompt.creator.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  출처 {prompt.creator.name}
+                  <img src="/icons/arrow-up-right.svg" alt="" />
+                </a>
+              ) : (
+                `출처 ${prompt.creator.name}`
+              )}
+            </p>
+          </div>
         </div>
       </div>
       {prompt.blanks.length > 0 && (
@@ -184,6 +205,26 @@ const PromptDetail = () => {
           ))}
         </ol>
       </section>
+      {relatedPrompts.length > 0 && (
+        <section className={styles.related}>
+          <h2 className={styles.relatedTitle}>비슷한 프롬프트</h2>
+          <ul className={styles.cardList}>
+            {relatedPrompts.map((item) => (
+              <li key={item.id}>
+                <Link to={`/prompts/${item.id}`} className={styles.cardLink}>
+                  <Card
+                    image={item.images[0]}
+                    title={item.title}
+                    summary={item.summary}
+                    topic={item.topic}
+                    creatorName={item.creator.name}
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <div className={styles.bottomBar}>
         <button type="button" className={styles.button} onClick={handleCopy}>
           프롬프트 복사하기
