@@ -6,6 +6,7 @@ import NotFound from "./NotFound";
 import Input from "../components/Input";
 import Toast from "../components/Toast";
 import Step from "../components/Step";
+import Upload from "../components/Upload";
 import Card from "../components/Card";
 import styles from "./PromptDetail.module.css";
 
@@ -142,8 +143,7 @@ const PromptDetailContent = () => {
           </div>
           <div className={styles.details}>
             <p className={styles.meta}>
-              {prompt.ai} · {prompt.topic}{" "}
-              {uploadLabel && `· ${uploadLabel}`}
+              {prompt.ai} · {prompt.topic} {uploadLabel && `· ${uploadLabel}`}
             </p>
             <p className={styles.source}>
               {prompt.creator.instagram ? (
@@ -193,6 +193,18 @@ const PromptDetailContent = () => {
               text={step}
               key={index}
             >
+              {index === 1 && uploadCount > 0 && (
+                <ol className={styles.uploads}>
+                  {prompt.uploads.map((upload, uploadIndex) => (
+                    <Upload
+                      key={uploadIndex}
+                      number={uploadCount > 1 ? uploadIndex + 1 : null}
+                      label={upload.label}
+                      help={upload.help}
+                    />
+                  ))}
+                </ol>
+              )}
               {/* 02번에만 AI 열기 */}
               {index === 1 && (
                 <a
