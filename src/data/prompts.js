@@ -31,7 +31,9 @@ export const PROMPTS = [
     beforeImage: "/images/1-before.jpg",
     topic: "셀피",
     ai: "ChatGPT",
-    attachment: "photo",
+    uploads: [
+      { type: "photo", label: "내 얼굴 사진", help: "얼굴은 정면으로" },
+    ],
     creator: {
       name: "프롬니브",
       instagram: "https://www.instagram.com/c_y_nee",
@@ -107,7 +109,7 @@ export const PROMPTS = [
     beforeImage: null,
     topic: "사주",
     ai: "ChatGPT",
-    attachment: null,
+    uploads: [],
     creator: {
       name: "프롬니브",
       instagram: "https://www.instagram.com/c_y_nee",
@@ -178,7 +180,13 @@ export const PROMPTS = [
     beforeImage: "/images/3-before.jpg",
     topic: "셀피",
     ai: "ChatGPT",
-    attachment: "photo",
+    uploads: [
+      {
+        type: "photo",
+        label: "내 얼굴 사진",
+        help: "얼굴은 정면으로",
+      },
+    ],
     creator: {
       name: "모아",
       instagram: null,
@@ -241,7 +249,13 @@ export const PROMPTS = [
     beforeImage: "/images/4-before.jpg",
     topic: "연애",
     ai: "ChatGPT",
-    attachment: "photo",
+    uploads: [
+      {
+        type: "photo",
+        label: "커플 사진",
+        help: "두 사람 얼굴이 다 보이게",
+      },
+    ],
     creator: {
       name: "유하",
       instagram: null,
@@ -330,7 +344,13 @@ export const PROMPTS = [
     beforeImage: null,
     topic: "연애",
     ai: "ChatGPT",
-    attachment: "file",
+    uploads: [
+      {
+        type: "file",
+        label: "카톡 대화 파일",
+        help: "대화 내보내기로 저장한 파일",
+      },
+    ],
     creator: {
       name: "소소",
       instagram: null,
@@ -378,7 +398,13 @@ export const PROMPTS = [
     beforeImage: "/images/6-before.jpg",
     topic: "반려동물",
     ai: "ChatGPT",
-    attachment: "photo",
+    uploads: [
+      {
+        type: "photo",
+        label: "반려동물 사진",
+        help: "얼굴 · 귀 모양이 잘 보이게",
+      },
+    ],
     creator: {
       name: "몽글",
       instagram: null,
@@ -445,7 +471,13 @@ export const PROMPTS = [
     beforeImage: null,
     topic: "반려동물",
     ai: "ChatGPT",
-    attachment: "photo",
+    uploads: [
+      {
+        type: "photo",
+        label: "반려동물 사진",
+        help: "얼굴이 잘 보이게",
+      },
+    ],
     creator: {
       name: "누누",
       instagram: null,
@@ -541,10 +573,72 @@ export const PROMPTS = [
     beforeImage: null,
     topic: "나 분석",
     ai: "ChatGPT",
-    attachment: null,
+    uploads: [],
     creator: {
       name: "하루",
       instagram: null,
+    },
+    blanks: [],
+  },
+  {
+    id: 9,
+    title: "이탈리아 호숫가 빈티지 웨딩 화보",
+    summary:
+      "두 사람 사진과 입고 싶은 웨딩 의상으로 유럽 정원 웨딩 화보를 만들어 보세요",
+    promptText: `첨부한 사진 3장으로 웨딩 화보 이미지를 만들어 줘.
+
+[인물]
+- 첫 번째 사진은 인물 A, 두 번째 사진은 인물 B야.
+- 두 사람의 얼굴, 헤어스타일, 피부톤, 자연스러운 얼굴 비율을 그대로 유지해 줘.
+- 두 사람의 얼굴이 서로 섞이지 않게 각자의 모습을 지켜 줘.
+
+[의상]
+- 세 번째 사진은 인물 A가 입을 웨딩 의상 참고용으로만 써 줘.
+- 옷의 실루엣, 네크라인, 원단, 색, 자수, 디테일을 그대로 살려 줘.
+- 세 번째 사진 속 모델의 얼굴, 몸, 배경은 무시해 줘.
+- 인물 B는 인물 A의 옷과 어울리는 아이보리나 블랙 정장을 입혀 줘.
+
+[장면]
+- 이탈리아 코모 호수가 내려다보이는 오래된 빌라 정원에서 열리는 작은 결혼식이야.
+- 밝은 돌로 지은 건물, 담장을 타고 오르는 장미, 아이보리 꽃, 키 큰 사이프러스 나무가 배경이야.
+
+[포즈]
+- 인물 A는 살짝 왼쪽, 인물 B는 오른쪽에 서 줘.
+- 두 사람이 가까이 서서 허리 높이에서 손을 부드럽게 맞잡고 있어.
+- 이마가 거의 닿을 듯하지만, 두 얼굴은 모두 자연스러운 3/4 각도로 보여야 해.
+- 산들바람에 옷자락과 꽃이 살짝 흔들리고, 표정은 과장 없이 은은하고 다정하게.
+
+[촬영 스타일]
+흐린 날의 부드러운 햇빛과 은은한 하이라이트를 써 줘.
+원단이 자연스럽게 늘어지고 몸 비율은 정확하게 표현해 줘.
+고급 웨딩 매거진 화보처럼, 시간이 멈춘 듯한 유럽 분위기로 만들어 줘.
+아이보리와 차분한 초록 위주의 색감, 고운 필름 그레인, 85mm 인물 렌즈 느낌.
+세로형 9:16 비율로 만들어 줘.
+
+[주의]
+- 과한 보정 필터나 몸매 보정은 하지 마.
+- 손가락이 늘어나지 않게 해 줘.
+- 글자나 워터마크는 넣지 마.`,
+    images: ["/images/9-1.jpg"],
+    beforeImage: null,
+    topic: "연애",
+    ai: "ChatGPT",
+    uploads: [
+      {
+        type: "photo",
+        label: "웨딩 의상을 입을 사람",
+        help: "한 사람만, 얼굴은 정면으로",
+      },
+      {
+        type: "photo",
+        label: "함께 찍을 사람",
+        help: "한 사람만, 얼굴은 정면으로",
+      },
+      { type: "photo", label: "웨딩 의상 사진", help: "옷 전체 모양이 보이게" },
+    ],
+    creator: {
+      name: "프롬니브",
+      instagram: "https://www.instagram.com/c_y_nee",
     },
     blanks: [],
   },

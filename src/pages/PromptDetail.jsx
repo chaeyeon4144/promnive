@@ -6,19 +6,14 @@ import NotFound from "./NotFound";
 import Input from "../components/Input";
 import Toast from "../components/Toast";
 import Step from "../components/Step";
+import Upload from "../components/Upload";
 import Card from "../components/Card";
 import styles from "./PromptDetail.module.css";
 
-// attachment 값 → 화면 문구
-const ATTACHMENT_LABELS = {
-  photo: "사진 필요",
-  file: "파일 필요",
-};
-
-// attachment 값 → 이용 방법 02번에서 할 일
-const ATTACHMENT_ACTIONS = {
-  photo: "사진을 첨부해요",
-  file: "파일을 첨부해요",
+// 첨부 종류 → 화면에서 부르는 이름
+const UPLOAD_NAMES = {
+  photo: "사진",
+  file: "파일",
 };
 
 // ai 이름 → AI 사이트 주소
@@ -56,14 +51,24 @@ const PromptDetailContent = () => {
     return <NotFound />;
   }
 
-  const attachmentLabel = ATTACHMENT_LABELS[prompt.attachment];
+  const uploadCount = prompt.uploads.length;
+  const uploadName = UPLOAD_NAMES[prompt.uploads[0]?.type];
 
-  const attachmentAction =
-    ATTACHMENT_ACTIONS[prompt.attachment] || "새 채팅을 열어요";
+  // 첨부 없으면 한 줄 정보에서 빼고, 02번은 새 채팅
+  let uploadLabel = null;
+  let uploadAction = "새 채팅을 열어요";
+  if (uploadCount === 1) {
+    uploadLabel = `${uploadName} 필요`;
+    uploadAction = `${uploadName}을 첨부해요`;
+  } else if (uploadCount > 1) {
+    // TODO: 파일 여러 개 · 사진과 파일 섞기는 그런 프롬프트가 생기면 정한다
+    uploadLabel = `사진 ${uploadCount}장 필요`;
+    uploadAction = `사진 ${uploadCount}장을 순서대로 첨부해요`;
+  }
 
   const steps = [
     "프롬프트 복사하기 버튼을 눌러요",
-    `${prompt.ai}에서 ${attachmentAction}`,
+    `${prompt.ai}에서 ${uploadAction}`,
     "붙여 넣고 보내요",
   ];
 
@@ -138,8 +143,7 @@ const PromptDetailContent = () => {
           </div>
           <div className={styles.details}>
             <p className={styles.meta}>
-              {prompt.ai} · {prompt.topic}{" "}
-              {attachmentLabel && `· ${attachmentLabel}`}
+              {prompt.ai} · {prompt.topic} {uploadLabel && `· ${uploadLabel}`}
             </p>
             <p className={styles.source}>
               {prompt.creator.instagram ? (
@@ -189,6 +193,18 @@ const PromptDetailContent = () => {
               text={step}
               key={index}
             >
+              {index === 1 && uploadCount > 0 && (
+                <ol className={styles.uploads}>
+                  {prompt.uploads.map((upload, uploadIndex) => (
+                    <Upload
+                      key={uploadIndex}
+                      number={uploadCount > 1 ? uploadIndex + 1 : null}
+                      label={upload.label}
+                      help={upload.help}
+                    />
+                  ))}
+                </ol>
+              )}
               {/* 02번에만 AI 열기 */}
               {index === 1 && (
                 <a

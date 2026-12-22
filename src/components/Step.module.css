@@ -16,10 +16,11 @@
   background-color: var(--color-line);
 }
 .content {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-8);
+  gap: var(--space-12);
 }
 .text {
   font-size: var(--font-size-body);
