@@ -28,7 +28,7 @@ src/
   App.jsx           # 주소별 화면 고르기 (<Routes>: / → Home, /prompts/:id → PromptDetail, * → NotFound)
   index.css         # 바탕 스타일(배경 · 글자색 · 글꼴, 모든 요소 box-sizing: border-box) + tokens.css 불러오기
   pages/            # 주소 하나 = 페이지 하나
-    Home.jsx                 # 홈: Header + 주제 칩 줄 + 고른 주제로 거른 카드 목록 (카드는 Link로 상세 이동)
+    Home.jsx                 # 홈: Header + 주제 칩 줄 + 고른 주제로 거른 카드 목록 (카드는 Link로 상세 이동). 프롬프트는 useEffect(빈 배열)에서 fetch("/prompts.json")로 받아 prompts state(처음은 [])에 넣는다. 로딩 · 에러 화면은 TODO (지금은 데이터가 오기 전에 빈 목록 문구가 잠깐 보인다)
     Home.module.css          # 홈 구역 사이 24(세로 flex gap) + 칩 줄(옆 스크롤) + 카드 목록 2열 grid + 카드 링크
     PromptDetail.jsx         # 상세: 바깥 PromptDetail은 주소의 id를 key로 줘서 안쪽 PromptDetailContent를 부른다(다른 프롬프트로 가면 안쪽을 새로 만들어 입력값 · 오류 · 안내가 처음으로). 안쪽은 태어날 때 useEffect(빈 배열)로 맨 위로 스크롤하고, 주소의 id로 프롬프트를 찾아 Header + 사진 · 글 두 묶음(heading: 제목 · 요약 / details: 한 줄 정보(ai · topic · 첨부 문구. uploads 개수로 정함: 1개면 "{사진|파일} 필요"(UPLOAD_NAMES 표로 type → 이름), 2개 이상이면 "사진 N장 필요", 없으면 그 칸을 뺌) · 출처(instagram 있으면 새 탭 링크 + ↗, 없으면 글자만)) + 입력칸 구역("프롬프트에 넣을 내용" + blanks.map으로 Input, key는 blank.name, help는 blank.help, 빈칸 없으면 구역째 숨김. 입력값은 blankValues state 하나에 { 빈칸 name: 입력값 }으로 기억. 진짜 입력칸은 inputRefs(useRef) 하나에 { 빈칸 name: input }으로 ref 콜백이 모음) + 이용 방법 구역("이용 방법" + <ol>에 steps.map으로 Step 3개, 번호는 index로 "01", key는 index. 빈칸이 없어도 늘 보임. steps는 [복사 · {ai}에서 + 02번 할 일 · 붙여 넣기] 파생값, 02번 할 일도 uploads 개수로 정함(1개 "{사진|파일}을 첨부해요" · 2개 이상 "사진 N장을 순서대로 첨부해요" · 없으면 "새 채팅을 열어요". let 기본값 + if로 덮기. 파일 여러 개 · 사진과 파일 섞기는 TODO). 02번에만 children으로 첨부 목록(uploads가 있을 때 <ol>에 uploads.map으로 Upload, key는 uploadIndex, 번호는 2개 이상일 때만 uploadIndex + 1이고 1개면 null로 빈 칸) + "{ai} 열기 ↗" 버튼 링크(AI_LINKS 표에서 ai 이름으로 주소를 찾아 새 탭)) + 비슷한 프롬프트 구역(relatedPrompts 파생값: 같은 topic, 자기 빼고, PROMPTS 순서로 최대 2개. 제목 + <ul>에 Card를 Link로 감싸 2열. 0개면 구역째 숨김) + 아래 막대의 복사 버튼(copyText를 클립보드로. copyText는 promptText의 {name} 자리를 입력값으로 바꾼 파생값, 비운 칸(띄어쓰기만 쳐도 비운 칸)은 fallback이 있으면 그 말, 없으면 {name} 그대로) + 복사 전 빈칸 검사(fallback 없는 칸이 비었으면 복사하지 않고 errors state에 { 빈칸 name: "입력해 주세요" }를 넣어 그 칸에 보여 주고, 첫 번째 빈칸으로 focus. 글자를 치면 그 칸 오류만 지움) + 복사 결과 Toast(성공 · 실패 문구, 2초 뒤 사라짐, 연달아 누르면 마지막 클릭부터 다시 2초). 없으면 NotFound
     PromptDetail.module.css  # 상세 구역 사이 32 + intro 세 겹(사진 ↔ 글 24, info: heading ↔ details 16, 묶음 안 8) + 한 줄 정보 · 출처 글자 + 출처 링크(inline-flex, 이름 ↔ ↗ 4) + 입력칸 구역 두 겹(blank: 제목 ↔ 칸 12, fields: 칸끼리 16) + 이용 방법 구역 두 겹(howTo는 blank와 같은 규칙으로 묶음, steps: ol 기본 번호 · 여백 지우고 단계끼리 16) + 첨부 목록(uploads: align-self stretch로 버튼과 달리 content 너비를 꽉 채움, ol 기본 번호 · 여백 지움, 맨 위 color-deco 점선 1px) + AI 열기 버튼 링크(aiLink: inline-flex, 높이 44 · 좌우 16, ink-soft 테두리 1px, small-bold, 밑줄 지움) + 비슷한 프롬프트 폴더 탭(related: 위 16 더 띄움. relatedTitle: align-self flex-start로 글자만큼, 높이 40 · 위 모서리만 둥근 color-line 탭 + color-deco 테두리(아래 없음), margin-bottom -1px + position relative로 띠 윗선을 덮음 / cardList: 화면 끝까지 color-line 띠 + 윗선, 2열 grid 24 · 12, 아래 96) + 화면 아래에 붙는 막대(fixed, 내용 아래 여백 96. 비슷한 프롬프트가 있으면 .detail:has(.related)로 0, 대신 띠가 막대 뒤까지) + 복사 버튼
@@ -49,11 +49,12 @@ src/
     Input.jsx        # 라벨 + 입력칸 + 아래 한 줄 (label · placeholder · name · onChange · help · error · ref). <label>로 감싸서 라벨을 눌러도 커서가 간다. 아래 한 줄은 error가 있으면 오류 글자, 없으면 help(있을 때만). ref는 안쪽 <input>에 그대로 단다 (React 19라 forwardRef 없이 prop)
     Input.module.css # wrap(라벨 묶음 ↔ 아래 한 줄 8) + 라벨 small-bold ↔ 상자 8, 상자 높이 48 · 테두리 1px · 글자 16(아이폰 확대 방지). 누르면 inset 그림자로 2px처럼 (크기 그대로). 오류면 color-error 테두리 + 그림자(focus보다 뒤에 둬서 이김) + 빨간 오류 글자, 도움말은 small · ink-soft
   data/
-    prompts.js  # mock 프롬프트 데이터 (04-flow-data의 객체 모양, 백엔드 전까지). 빈칸의 help(입력칸 아래 도움말) · fallback(비워 두면 대신 넣을 말, 있으면 몰라도 되는 칸)은 필요한 칸에만. 첨부는 uploads 목록(칸마다 type: "photo" | "file" · label · help, 배열 순서 = 첨부 순서, 없으면 [])
+    prompts.js  # 상세 화면이 import하는 mock 프롬프트 데이터. public/prompts.json과 내용이 같으니, 상세도 fetch로 바꾸기 전까지는 고칠 때 두 파일을 함께 고친다 (04-flow-data의 객체 모양, 백엔드 전까지). 빈칸의 help(입력칸 아래 도움말) · fallback(비워 두면 대신 넣을 말, 있으면 몰라도 되는 칸)은 필요한 칸에만. 첨부는 uploads 목록(칸마다 type: "photo" | "file" · label · help, 배열 순서 = 첨부 순서, 없으면 [])
     topics.js   # 주제 6개 목록 ("전체"는 화면 문구라 넣지 않음)
   styles/
     tokens.css  # 디자인 토큰 CSS 변수 (06-design-tokens.md· Figma Variables와 같은 이름)
 public/
+  prompts.json # 홈이 fetch로 받아 오는 mock 프롬프트 데이터 (src/data/prompts.js를 JSON으로 만든 것, 백엔드 전까지)
   logo.svg # Figma Brand의 logo를 SVG로 내보낸 로고 (115 × 32)
   icons/   # Figma에서 내보낸 아이콘 SVG (색을 칠한 채로). arrow-up-right.svg: 출처 링크 옆 ↗ (20 × 20, color-ink)
   images/  # mock 데이터의 사진 (백엔드 전까지). 이름: {id}-{번호}.jpg, {id}-before.jpg
