@@ -1,18 +1,26 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router";
 import Header from "../components/Header";
 import Chip from "../components/Chip";
 import { TOPICS } from "../data/topics";
 import Card from "../components/Card";
-import { PROMPTS } from "../data/prompts";
 import styles from "./Home.module.css";
 
 const Home = () => {
+  // 받아 온 프롬프트 (처음은 빈 목록)
+  const [prompts, setPrompts] = useState([]);
+
+  useEffect(() => {
+    fetch("/prompts.json")
+      .then((response) => response.json())
+      .then((data) => setPrompts(data));
+  }, []);
+
   // 지금 고른 주제 (처음은 "전체")
   const [picked, setPicked] = useState("전체");
 
   //  걸러진 카드
-  const visiblePrompts = PROMPTS.filter(
+  const visiblePrompts = prompts.filter(
     (prompt) => picked === prompt.topic || picked === "전체",
   );
 
