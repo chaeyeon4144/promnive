@@ -24,6 +24,7 @@
   color: var(--color-ink-soft);
   padding: var(--space-32) var(--space-16);
   margin: 0;
+  white-space: pre-line;
 }
 .cardLink {
   color: inherit;
