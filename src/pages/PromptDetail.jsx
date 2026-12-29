@@ -8,6 +8,7 @@ import Step from "../components/Step";
 import Upload from "../components/Upload";
 import Card from "../components/Card";
 import styles from "./PromptDetail.module.css";
+import { supabase } from "../lib/supabase";
 
 // 첨부 종류 → 화면에서 부르는 이름
 const UPLOAD_NAMES = {
@@ -27,7 +28,11 @@ const PromptDetail = () => {
 };
 
 const PromptDetailContent = () => {
-  const [prompts, setPrompts] = useState([]);
+  const params = useParams();
+
+  const [prompt, setPrompt] = useState(null);
+
+  const [relatedPrompts, setRelatedPrompts] = useState([]);
 
   const [isLoading, setIsLoading] = useState(true);
 
@@ -49,21 +54,42 @@ const PromptDetailContent = () => {
   }, []);
 
   useEffect(() => {
-    fetch("/prompts.json")
-      .then((response) => response.json())
-      .then((data) => {
-        setPrompts(data);
+    supabase
+      .from("prompts")
+      .select(
+        "id, title, summary, promptText:prompt_text, images, topic, ai, uploads, creator, blanks",
+      )
+      .eq("id", params.id)
+      .maybeSingle()
+      .then((result) => {
+        if (result.error) {
+          setIsLoading(false);
+          setIsError(true);
+          return;
+        }
+
         setIsLoading(false);
-      })
-      .catch(() => {
-        setIsError(true);
-        setIsLoading(false);
+        setPrompt(result.data);
       });
-  }, []);
+  }, [params.id]);
 
-  const params = useParams();
+  // 프롬프트가 도착하면, 같은 주제에서 자기를 빼고 2개까지 받아 온다
+  useEffect(() => {
+    if (!prompt) return;
 
-  const prompt = prompts.find((prompt) => Number(params.id) === prompt.id);
+    supabase
+      .from("prompts")
+      .select("id, title, summary, images, topic, creator")
+      .eq("topic", prompt.topic)
+      .neq("id", prompt.id)
+      .order("id")
+      .limit(2)
+      .then((result) => {
+        if (result.error) return;
+
+        setRelatedPrompts(result.data);
+      });
+  }, [prompt]);
 
   if (isLoading) {
     return (
@@ -111,11 +137,6 @@ const PromptDetailContent = () => {
   ];
 
   const aiLink = AI_LINKS[prompt.ai];
-
-  // 같은 주제, 자기 빼고, 최대 2개
-  const relatedPrompts = prompts
-    .filter((item) => item.topic === prompt.topic && item.id !== prompt.id)
-    .slice(0, 2);
 
   let copyText = prompt.promptText;
   prompt.blanks.forEach((blank) => {
