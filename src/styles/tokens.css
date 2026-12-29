@@ -1,11 +1,11 @@
 :root {
   /* 색 */
-  --color-paper: #f9f8f6;
-  --color-ink: #34323a;
-  --color-ink-soft: #6f6d72;
-  --color-line: #ece6df;
-  --color-deco: #b39f87;
-  --color-accent: #e098ac;
+  --color-paper: #fdfbf4;
+  --color-ink: #38231c;
+  --color-ink-soft: #75645c;
+  --color-line: #faf0d8;
+  --color-deco: #b79c7e;
+  --color-accent: #aec7e3;
   --color-error: #de0a26;
 
   /* 글자 크기 */
