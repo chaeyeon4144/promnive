@@ -5,6 +5,7 @@ import Chip from "../components/Chip";
 import { TOPICS } from "../data/topics";
 import Card from "../components/Card";
 import styles from "./Home.module.css";
+import { supabase } from "../lib/supabase";
 
 const Home = () => {
   // 받아 온 프롬프트 (처음은 빈 목록)
@@ -17,14 +18,18 @@ const Home = () => {
   const [isError, setIsError] = useState(false);
 
   useEffect(() => {
-    fetch("/prompts.json")
-      .then((response) => response.json())
-      .then((data) => {
-        setPrompts(data);
-        setIsLoading(false);
-      })
-      .catch(() => {
-        setIsError(true);
+    supabase
+      .from("prompts")
+      .select("id, title, summary, images, topic, creator")
+      .order("id")
+      .then((result) => {
+        if (result.error) {
+          setIsLoading(false);
+          setIsError(true);
+          return;
+        }
+
+        setPrompts(result.data);
         setIsLoading(false);
       });
   }, []);
