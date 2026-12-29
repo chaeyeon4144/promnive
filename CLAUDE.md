@@ -49,7 +49,7 @@ src/
     Upload.jsx       # 이용 방법 02번의 첨부 한 줄 <li> (number · label · help). 왼쪽 번호 칸 + 오른쪽 이름 · 조건. help는 있을 때만. 02번의 <ol> 안에서 map으로 반복된다
     Upload.module.css # 노트 줄 모양: 줄마다 아래 color-deco 점선 1px. 번호 칸 너비 44 고정 · 오른쪽 color-deco 실선(여백선) · 위 12 · 28/32 Black(900) · 자간 -1 · ink-soft(upload-number 글자 스타일). 번호 칸은 가로 flex 기본 stretch라 줄 높이만큼 늘어나 여백선이 끝까지. text는 위 · 아래 · 왼쪽 12, 이름(body Bold, ink) ↔ 조건(small, ink-soft) 2. 높이는 내용이 정한다(조건 없는 줄은 더 낮다)
     Toast.jsx        # 잠깐 떴다 사라지는 안내 (message). 언제 띄우고 끌지는 쓰는 화면이 정한다
-    Toast.module.css # 화면 아래 가운데에 뜨는 먹색 상자 (fixed, 화면 아래에서 89 = 막대 81 + 8)
+    Toast.module.css # 화면 아래 가운데에 뜨는 초콜릿색 상자 (fixed, 화면 아래에서 89 = 막대 81 + 8)
     Input.jsx        # 라벨 + 입력칸 + 아래 한 줄 (label · placeholder · name · onChange · help · error · ref). <label>로 감싸서 라벨을 눌러도 커서가 간다. 아래 한 줄은 error가 있으면 오류 글자, 없으면 help(있을 때만). ref는 안쪽 <input>에 그대로 단다 (React 19라 forwardRef 없이 prop)
     Input.module.css # wrap(라벨 묶음 ↔ 아래 한 줄 8) + 라벨 small-bold ↔ 상자 8, 상자 높이 48 · 테두리 1px · 글자 16(아이폰 확대 방지). 누르면 inset 그림자로 2px처럼 (크기 그대로). 오류면 color-error 테두리 + 그림자(focus보다 뒤에 둬서 이김) + 빨간 오류 글자, 도움말은 small · ink-soft
   lib/
