@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect } from "react";
 import { useParams, Link } from "react-router";
-import { PROMPTS } from "../data/prompts";
 import Header from "../components/Header";
 import NotFound from "./NotFound";
 import Input from "../components/Input";
@@ -28,6 +27,12 @@ const PromptDetail = () => {
 };
 
 const PromptDetailContent = () => {
+  const [prompts, setPrompts] = useState([]);
+
+  const [isLoading, setIsLoading] = useState(true);
+
+  const [isError, setIsError] = useState(false);
+
   const [message, setMessage] = useState(null);
 
   const [blankValues, setBlankValues] = useState({});
@@ -43,9 +48,42 @@ const PromptDetailContent = () => {
     window.scrollTo(0, 0);
   }, []);
 
+  useEffect(() => {
+    fetch("/prompts.json")
+      .then((response) => response.json())
+      .then((data) => {
+        setPrompts(data);
+        setIsLoading(false);
+      })
+      .catch(() => {
+        setIsError(true);
+        setIsLoading(false);
+      });
+  }, []);
+
   const params = useParams();
 
-  const prompt = PROMPTS.find((prompt) => Number(params.id) === prompt.id);
+  const prompt = prompts.find((prompt) => Number(params.id) === prompt.id);
+
+  if (isLoading) {
+    return (
+      <main className={styles.detail}>
+        <Header />
+        <p className={styles.empty}>프롬프트를 불러오고 있어요</p>
+      </main>
+    );
+  }
+
+  if (isError === true) {
+    return (
+      <main className={styles.detail}>
+        <Header />
+        <p className={styles.empty}>
+          {"프롬프트를 불러오지 못했어요.\n잠시 후 새로고침해 주세요"}
+        </p>
+      </main>
+    );
+  }
 
   if (!prompt) {
     return <NotFound />;
@@ -75,9 +113,9 @@ const PromptDetailContent = () => {
   const aiLink = AI_LINKS[prompt.ai];
 
   // 같은 주제, 자기 빼고, 최대 2개
-  const relatedPrompts = PROMPTS.filter(
-    (item) => item.topic === prompt.topic && item.id !== prompt.id,
-  ).slice(0, 2);
+  const relatedPrompts = prompts
+    .filter((item) => item.topic === prompt.topic && item.id !== prompt.id)
+    .slice(0, 2);
 
   let copyText = prompt.promptText;
   prompt.blanks.forEach((blank) => {
