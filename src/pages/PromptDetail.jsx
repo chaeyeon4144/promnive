@@ -150,6 +150,14 @@ const PromptDetailContent = () => {
     }
   });
 
+  const showToast = (text) => {
+    clearTimeout(timerRef.current);
+    setMessage(text);
+    timerRef.current = setTimeout(() => {
+      setMessage(null);
+    }, 2000);
+  };
+
   const handleCopy = () => {
     const newErrors = {};
     prompt.blanks.forEach((blank) => {
@@ -166,18 +174,35 @@ const PromptDetailContent = () => {
     navigator.clipboard
       .writeText(copyText)
       .then(() => {
-        clearTimeout(timerRef.current);
-        setMessage("복사했어요");
-        timerRef.current = setTimeout(() => {
-          setMessage(null);
-        }, 2000);
+        showToast("복사했어요");
       })
       .catch(() => {
-        clearTimeout(timerRef.current);
-        setMessage("복사하지 못했어요. 다시 눌러 주세요");
-        timerRef.current = setTimeout(() => {
-          setMessage(null);
-        }, 2000);
+        showToast("복사하지 못했어요. 다시 눌러 주세요");
+      });
+  };
+
+  const handleShare = () => {
+    if (!navigator.share) {
+      navigator.clipboard
+        .writeText(window.location.href)
+        .then(() => {
+          showToast("링크를 복사했어요");
+        })
+        .catch(() => {
+          showToast("링크를 복사하지 못했어요. 다시 눌러 주세요");
+        });
+      return;
+    }
+    navigator
+      .share({
+        title: prompt.title,
+        url: window.location.href,
+      })
+      .catch((error) => {
+        if (error.name === "AbortError") {
+          return;
+        }
+        showToast("공유하지 못했어요. 다시 눌러 주세요");
       });
   };
 
@@ -197,7 +222,17 @@ const PromptDetailContent = () => {
         />
         <div className={styles.info}>
           <div className={styles.heading}>
-            <h1 className={styles.title}>{prompt.title}</h1>
+            <div className={styles.titleRow}>
+              <h1 className={styles.title}>{prompt.title}</h1>
+              <button
+                type="button"
+                className={styles.shareButton}
+                aria-label="공유하기"
+                onClick={handleShare}
+              >
+                <img src="/icons/share.svg" alt="" />
+              </button>
+            </div>
             <p className={styles.summary}>{prompt.summary}</p>
           </div>
           <div className={styles.details}>

@@ -45,6 +45,27 @@
   line-height: var(--line-height-display);
   color: var(--color-ink);
 }
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.titleRow .title {
+  flex: 1;
+}
+.shareButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  margin: -4px -10px -4px 0;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
 .summary {
   font-size: var(--font-size-body);
   line-height: var(--line-height-body);
