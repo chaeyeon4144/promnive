@@ -3,6 +3,7 @@ import CardList from "../components/CardList";
 import { useEffect, useState } from "react";
 import styles from "./Library.module.css";
 import { supabase } from "../lib/supabase";
+import { Link } from "react-router";
 
 const Library = () => {
   const [savedIds] = useState(
@@ -47,6 +48,9 @@ const Library = () => {
     message = "저장한 프롬프트를 불러오지 못했어요.\n잠시 후 새로고침해 주세요";
   }
 
+  // 저장한 것이 하나도 없나? (불러오는 중이거나 실패했을 때는 아님)
+  const isEmpty = message === null && savedPrompts.length === 0;
+
   return (
     <main className={styles.library}>
       <Header />
@@ -54,11 +58,22 @@ const Library = () => {
         <h1 className={styles.title}>보관함</h1>
         <p className={styles.notice}>이 기기에만 저장돼요</p>
       </div>
-      {message ? (
-        <p className={styles.message}>{message}</p>
-      ) : (
-        <CardList prompts={savedPrompts} />
+      {message && <p className={styles.message}>{message}</p>}
+      {isEmpty && (
+        <div className={styles.empty}>
+          <img className={styles.seal} src="/seal.png" alt="" />
+          <div className={styles.emptyText}>
+            <p className={styles.emptyTitle}>아직 저장한 게 없어요</p>
+            <p className={styles.emptyHelp}>
+              마음에 드는 프롬프트를 저장해 보세요
+            </p>
+          </div>
+          <Link to="/" className={styles.homeLink}>
+            프롬프트 보러 가기
+          </Link>
+        </div>
       )}
+      {savedPrompts.length > 0 && <CardList prompts={savedPrompts} />}
     </main>
   );
 };
