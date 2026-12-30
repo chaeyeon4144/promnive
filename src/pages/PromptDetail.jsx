@@ -40,6 +40,10 @@ const PromptDetailContent = () => {
 
   const [message, setMessage] = useState(null);
 
+  const [savedIds, setSavedIds] = useState(
+    () => JSON.parse(localStorage.getItem("savedIds")) ?? [],
+  );
+
   const [blankValues, setBlankValues] = useState({});
 
   const [errors, setErrors] = useState({});
@@ -138,6 +142,8 @@ const PromptDetailContent = () => {
 
   const aiLink = AI_LINKS[prompt.ai];
 
+  const isSaved = savedIds.includes(prompt.id);
+
   let copyText = prompt.promptText;
   prompt.blanks.forEach((blank) => {
     if (blankValues[blank.name]?.trim()) {
@@ -206,6 +212,15 @@ const PromptDetailContent = () => {
       });
   };
 
+  const handleSave = () => {
+    const newIds = isSaved
+      ? savedIds.filter((id) => id !== prompt.id)
+      : [prompt.id, ...savedIds];
+    setSavedIds(newIds);
+    localStorage.setItem("savedIds", JSON.stringify(newIds));
+    showToast(isSaved ? "저장을 취소했어요" : "저장했어요");
+  };
+
   const handleChange = (e) => {
     setBlankValues({ ...blankValues, [e.target.name]: e.target.value });
     setErrors({ ...errors, [e.target.name]: undefined });
@@ -224,14 +239,31 @@ const PromptDetailContent = () => {
           <div className={styles.heading}>
             <div className={styles.titleRow}>
               <h1 className={styles.title}>{prompt.title}</h1>
-              <button
-                type="button"
-                className={styles.shareButton}
-                aria-label="공유하기"
-                onClick={handleShare}
-              >
-                <img src="/icons/share.svg" alt="" />
-              </button>
+              <div className={styles.actions}>
+                <button
+                  type="button"
+                  className={styles.iconButton}
+                  aria-label="공유하기"
+                  onClick={handleShare}
+                >
+                  <img src="/icons/share.svg" alt="" />
+                </button>
+                <button
+                  type="button"
+                  className={styles.iconButton}
+                  aria-label={isSaved ? "저장 취소하기" : "저장하기"}
+                  onClick={handleSave}
+                >
+                  <img
+                    src={
+                      isSaved
+                        ? "/icons/bookmark-fill.svg"
+                        : "/icons/bookmark.svg"
+                    }
+                    alt=""
+                  />
+                </button>
+              </div>
             </div>
             <p className={styles.summary}>{prompt.summary}</p>
           </div>
