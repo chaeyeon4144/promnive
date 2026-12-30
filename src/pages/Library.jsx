@@ -1,6 +1,7 @@
 import Header from "../components/Header";
 import CardList from "../components/CardList";
 import { useEffect, useState } from "react";
+import styles from "./Library.module.css";
 import { supabase } from "../lib/supabase";
 
 const Library = () => {
@@ -27,10 +28,12 @@ const Library = () => {
     .filter((prompt) => prompt !== undefined);
 
   return (
-    <main>
+    <main className={styles.library}>
       <Header />
-      <h1>보관함</h1>
-      <p>이 기기에만 저장돼요</p>
+      <div className={styles.heading}>
+        <h1 className={styles.title}>보관함</h1>
+        <p className={styles.notice}>이 기기에만 저장돼요</p>
+      </div>
       <CardList prompts={savedPrompts} />
     </main>
   );
