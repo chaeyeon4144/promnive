@@ -1,4 +1,5 @@
 import Header from "../components/Header";
+import CardList from "../components/CardList";
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 
@@ -30,11 +31,7 @@ const Library = () => {
       <Header />
       <h1>보관함</h1>
       <p>이 기기에만 저장돼요</p>
-      <ul>
-        {savedPrompts.map((prompt) => (
-          <li key={prompt.id}>{prompt.title}</li>
-        ))}
-      </ul>
+      <CardList prompts={savedPrompts} />
     </main>
   );
 };
