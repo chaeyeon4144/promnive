@@ -1,9 +1,8 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router";
 import Header from "../components/Header";
 import Chip from "../components/Chip";
+import CardList from "../components/CardList";
 import { TOPICS } from "../data/topics";
-import Card from "../components/Card";
 import styles from "./Home.module.css";
 import { supabase } from "../lib/supabase";
 
@@ -74,21 +73,7 @@ const Home = () => {
       {message ? (
         <p className={styles.empty}>{message}</p>
       ) : (
-        <ul className={styles.list}>
-          {visiblePrompts.map((prompt) => (
-            <li key={prompt.id}>
-              <Link to={`/prompts/${prompt.id}`} className={styles.cardLink}>
-                <Card
-                  image={prompt.images[0]}
-                  title={prompt.title}
-                  summary={prompt.summary}
-                  topic={prompt.topic}
-                  creatorName={prompt.creator.name}
-                />
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <CardList prompts={visiblePrompts} />
       )}
     </main>
   );

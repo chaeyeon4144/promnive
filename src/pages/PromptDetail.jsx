@@ -1,12 +1,12 @@
 import { useState, useRef, useEffect } from "react";
-import { useParams, Link } from "react-router";
+import { useParams } from "react-router";
 import Header from "../components/Header";
 import NotFound from "./NotFound";
+import CardList from "../components/CardList";
 import Input from "../components/Input";
 import Toast from "../components/Toast";
 import Step from "../components/Step";
 import Upload from "../components/Upload";
-import Card from "../components/Card";
 import styles from "./PromptDetail.module.css";
 import { supabase } from "../lib/supabase";
 
@@ -350,21 +350,9 @@ const PromptDetailContent = () => {
       {relatedPrompts.length > 0 && (
         <section className={styles.related}>
           <h2 className={styles.relatedTitle}>비슷한 프롬프트</h2>
-          <ul className={styles.cardList}>
-            {relatedPrompts.map((item) => (
-              <li key={item.id}>
-                <Link to={`/prompts/${item.id}`} className={styles.cardLink}>
-                  <Card
-                    image={item.images[0]}
-                    title={item.title}
-                    summary={item.summary}
-                    topic={item.topic}
-                    creatorName={item.creator.name}
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className={styles.cardList}>
+            <CardList prompts={relatedPrompts} />
+          </div>
         </section>
       )}
       <div className={styles.bottomBar}>
